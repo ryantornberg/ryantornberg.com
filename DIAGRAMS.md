@@ -89,3 +89,4 @@ A chart follows every rule above, plus these:
 - **Reduced motion is respected.** Fades run only under `prefers-reduced-motion: no-preference`.
 - **A control never looks like part of a drawing.** Drawings use square-cornered outlined boxes, so the controls that step a drawing are set like the page's links, and a floating button is a rounded pill with a shadow.
 - **An arrow between rows meets the row it joins at its middle**, from the gap between boxes, unless it really comes from one box. A step that lights the arrow must not suggest one box feeds another.
+- **A layer that is off hides its lines, never its boxes.** A box with no line left recedes to the muted color. The controls are plain checkboxes above the drawing, and every layer starts on.
