@@ -89,8 +89,8 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 .deck{font-size:20px;line-height:1.4}
 .band h2{font-size:28px;line-height:1.2;margin:64px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
 .sec{padding-top:36px}
-.sec h3{display:flex;gap:12px;align-items:flex-start;font-size:24px;font-weight:700;line-height:32px;margin-bottom:12px}
-.sec h3 .n{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:var(--link);color:var(--on);font-size:17px;text-align:center;font-variant-numeric:tabular-nums}
+.sec :is(h2,h3){display:flex;gap:12px;align-items:flex-start;font-size:24px;font-weight:700;line-height:32px;margin-bottom:12px}
+.sec .n{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:var(--link);color:var(--on);font-size:17px;text-align:center;font-variant-numeric:tabular-nums}
 .sec>:is(figure,table,.specimen,.steps,.checks,.glossary,.rule-box,.bars),.overview,.proof,.side ul{background:var(--card);border-radius:16px}
 .sec>:is(figure,table,.specimen,.steps,.checks,.glossary,.rule-box,.bars){width:calc(100% + 32px);margin:20px -16px 24px}
 .closing{margin-top:56px;font-size:20px;line-height:1.4}footer{margin-top:28px;color:var(--muted);font-size:15px}
@@ -140,11 +140,11 @@ svg text[fill="var(--muted)"]{fill:var(--muted)}svg text[fill="var(--link)"]{fil
 /* Resting on a box, or focusing it, lights the arrow and label of that box's row. */
 .overview svg:has(a[data-row=reads]:is(:hover,:focus-visible)) :is(line,path)[data-edge=reads],
 .overview svg:has(a[data-row=honest]:is(:hover,:focus-visible)) :is(line,path)[data-edge=honest],
-.overview svg:has(a[href="#s13"]:is(:hover,:focus-visible)) path[data-edge=loop],
+.overview svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) path[data-edge=loop],
 .overview svg:has(a[data-edge=loop]:is(:hover,:focus-visible)) path[data-edge=loop]{stroke:var(--link);stroke-width:2.5;marker-end:url(#arwb)}
 .overview svg:has(a[data-row=reads]:is(:hover,:focus-visible)) text[data-edge=reads],
 .overview svg:has(a[data-row=honest]:is(:hover,:focus-visible)) text[data-edge=honest],
-.overview svg:has(a[href="#s13"]:is(:hover,:focus-visible)) a[data-edge=loop] text{fill:var(--link)}
+.overview svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) a[data-edge=loop] text{fill:var(--link)}
 /* Stepping (replay.js): the current step takes the accent and the rest recedes. Nothing is hidden. */
 .overview.is-stepping svg text,.overview.is-stepping svg a text{fill:var(--muted)}
 .overview.is-stepping svg :is(rect,line,path){stroke:var(--line);stroke-width:1.5;marker-end:none}
@@ -155,13 +155,19 @@ svg text[fill="var(--muted)"]{fill:var(--muted)}svg text[fill="var(--link)"]{fil
 .overview.is-stepping svg a:is(:hover,:focus-visible) text{fill:var(--link)}
 @media(prefers-reduced-motion:no-preference){.overview svg :is(rect,line,path){transition:stroke .15s,fill .15s}.overview svg text{transition:fill .15s}}
 
+/* Previous and next */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}.pager a{padding:14px 16px;border-radius:16px;background:var(--card);font-weight:600;text-decoration:none}.pager a:hover{background:var(--soft)}
+.pager span{display:block;color:var(--muted);font-size:14px;font-weight:400}.pager [rel=next]{grid-column:2;text-align:right}
+
 /* Step controls, set like the player's */
 .replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:16px}.replay-controls[hidden]{display:none}
 .replay-controls button{appearance:none;border:0;background:none;font:inherit;font-size:15px;color:var(--link);min-height:44px;padding:0 12px;border-radius:22px;cursor:pointer}
 .replay-controls button[hidden]{display:none}.replay-controls button:not(:disabled):hover{background:var(--soft)}
 .replay-controls button:disabled{color:var(--muted);opacity:.55;cursor:default}
-.replay-controls [data-replay-mode],.replay-controls button[data-replay-mode]:hover{background:var(--link);color:var(--on);font-weight:600;padding:0 18px;margin-right:6px}
+.replay-controls button:is([data-replay-mode],[data-replay-play]),.replay-controls button:is([data-replay-mode],[data-replay-play]):hover{background:var(--link);color:var(--on);font-weight:600;padding:0 18px;margin-right:6px}
 .replay-controls [data-replay-status]{color:var(--muted);font-size:15px;margin-left:4px}
+.replay-controls [data-replay-play]{min-width:92px}.overview [data-replay-status]{flex-basis:100%;margin:4px 0 0;color:var(--ink);font-size:16px}
+@media(max-width:760px){.overview [data-replay-status]{min-height:2.9em}}
 
 /* The recorded run */
 .replay{font-size:15px;line-height:1.45}.replay-req{margin-bottom:14px;font-size:16px}
@@ -179,11 +185,11 @@ svg text[fill="var(--muted)"]{fill:var(--muted)}svg text[fill="var(--link)"]{fil
 [data-layers].is-one g.edge :is(line,path){stroke:var(--link);stroke-width:2;marker-end:url(#arwb)}[data-layers].is-one g.edge .both{marker-start:url(#arwb)}[data-layers].is-one g.edge text{fill:var(--link)}
 
 /* Sections: the list under the menu follows the reader; the button opens the same list at every width (rail.js). */
-.rail{margin-top:20px;padding:0 14px;font-size:14px;line-height:1.35;visibility:hidden}.rail.on{visibility:visible}
+.rail{margin-top:20px;padding:0 14px;font-size:14px;line-height:1.35;visibility:hidden}.rail:is(.on,.guide){visibility:visible}
 .rail>ol>li,.jump>ol>li{padding:6px 0;border-top:1px solid var(--rule)}.jump>ol>li:first-child{border-top:0}
 :is(.rail,.jump) a{text-decoration:none;color:inherit}:is(.rail,.jump) a:hover{color:var(--link)}
-:is(.rail,.jump) .part-name{display:block;font-weight:600;color:var(--muted)}:is(.rail,.jump) li.cur>.part-name{color:var(--ink)}
-.rail ol ol{display:none;padding-top:2px}.rail li:is(.cur,.flat) ol{display:block}
+:is(.rail,.jump) .part-name{display:block;font-weight:600;color:var(--muted)}:is(.rail,.jump) li:is(.cur,.here)>.part-name{color:var(--ink)}
+.rail ol ol{display:none;padding-top:2px}.rail li:is(.cur,.flat,.here) ol{display:block}
 :is(.rail,.jump) ol ol li{display:grid;grid-template-columns:26px 1fr;padding:3px 0}:is(.rail,.jump) .n{font-weight:600;font-variant-numeric:tabular-nums}
 :is(.rail,.jump) ol ol li.cur,:is(.rail,.jump) ol ol li.cur a{color:var(--link);font-weight:600}
 .to-contents{position:fixed;z-index:6;right:16px;bottom:16px;display:grid;place-items:center;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--bar);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--rule),0 4px 18px #0003;color:var(--link);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
@@ -192,7 +198,7 @@ svg text[fill="var(--muted)"]{fill:var(--muted)}svg text[fill="var(--link)"]{fil
 .to-contents{bottom:calc(72px + env(safe-area-inset-bottom))}.jump{bottom:calc(124px + env(safe-area-inset-bottom));max-height:min(60vh,560px)}}
 @media(max-width:760px){.sec,.intro,.closing,.cover-text,footer,.band{padding-inline:4px}
 .sec>:is(figure,table,.specimen,.steps,.checks,.glossary,.rule-box,.bars){width:calc(100% + 8px);margin-inline:-4px}
-.trio h1{font-size:28px}.trio .last,.lede,.deck,.closing{font-size:18px}.sec h3{font-size:21px}
+.trio h1{font-size:28px}.trio .last,.lede,.deck,.closing{font-size:18px}.sec :is(h2,h3){font-size:21px}
 .bars{grid-template-columns:1fr 1fr}.bars li:nth-child(3){border-left:0}.bars li:nth-child(n+3){border-top:1px solid var(--rule)}
 .specimen dl,.glossary,.replay-arms{grid-template-columns:minmax(0,1fr);gap:0}.specimen dd{margin-bottom:10px}.glossary dt{padding-bottom:0}.glossary dd,.glossary dt:first-child+dd{border-top:0;padding-top:2px}.replay-arms{gap:16px}
 .t.stack,.t.stack tbody,.t.stack tr,.t.stack :is(th,td){display:block}.t.stack caption{display:block;padding-top:14px}

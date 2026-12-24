@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The safety net | The agent workspace | Ryan Tornberg</title>
+  <meta name="description" content="The safety net: sections 14 to 17 of a field guide to the agent workspace, a repository beside your code that holds what neither the code nor the model knows.">
+  <meta property="og:title" content="The agent workspace: the safety net">
+  <meta property="og:description" content="The safety net: sections 14 to 17 of a field guide to the agent workspace, a repository beside your code that holds what neither the code nor the model knows.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ryantornberg.com/workspace/safety-net/">
+  <meta property="og:image" content="https://ryantornberg.com/workspace/og.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The agent workspace. A field guide by Ryan Tornberg.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=20261224b">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="../../theme.js?v=20261224b" defer></script>
+  <script src="../rail.js?v=20261224b" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+          <marker id="arwb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--link)"/>
+          </marker>
+          </defs></svg>
+  <div class="app">
+      <!--shell--><div class="left">
+        <nav class="menu" aria-label="Site">
+          <a href="../../"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.6123,2.2138a1.01,1.01,0,0,0-1.2427,0L1,13.4194l1.2427,1.5717L4,13.6209V26a2.0041,2.0041,0,0,0,2,2H26a2.0037,2.0037,0,0,0,2-2V13.63L29.7573,15,31,13.4282ZM18,26H14V18h4Zm2,0V18a2.0023,2.0023,0,0,0-2-2H14a2.002,2.002,0,0,0-2,2v8H6V12.0615l10-7.79,10,7.8005V26Z"/></svg><span>Home</span></a>
+          <a href="../" aria-current="true"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M31 16L24 23 22.59 21.59 28.17 16 22.59 10.41 24 9 31 16zM1 16L8 9 9.41 10.41 3.83 16 9.41 21.59 8 23 1 16z"/><path d="M5.91 15H26.080000000000002V17H5.91z" transform="rotate(-75 15.996 16)"/></svg><span>Workspace</span></a>
+          <a href="../../digest/"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M25,16V15A9,9,0,0,0,7,15v1A5,5,0,0,0,7,26H9V15a7,7,0,0,1,14,0V26h2a5,5,0,0,0,0-10ZM4,21a3,3,0,0,1,3-3v6A3,3,0,0,1,4,21Zm21,3V18a3,3,0,0,1,0,6Z"/></svg><span>Digest</span></a>
+          <a href="https://github.com/ryantornberg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+          <a href="https://www.linkedin.com/in/rtornberg/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+        </nav>
+        <nav class="rail guide" aria-label="In this guide"><ol>
+          <li><a class="part-name" href="#top">Top</a></li>
+          <li><a class="part-name" href="../">Overview</a></li>
+          <li><a class="part-name" href="../#s1">The idea</a><ol><li><span class="n">1</span><a href="../#s1">Why it exists</a></li><li><span class="n">2</span><a href="../#s2">What it holds, and what it refuses</a></li></ol></li>
+          <li><a class="part-name" href="../structure/">The structure</a><ol><li><span class="n">3</span><a href="../structure/#s3">It sits beside your code</a></li><li><span class="n">4</span><a href="../structure/#s4">Write it once</a></li><li><span class="n">5</span><a href="../structure/#s5">Two front doors</a></li><li><span class="n">6</span><a href="../structure/#s6">Five kinds of page</a></li><li><span class="n">7</span><a href="../structure/#s7">Finding things</a></li></ol></li>
+          <li><a class="part-name" href="../how-work-flows/">How work flows</a><ol><li><span class="n">8</span><a href="../how-work-flows/#s8">Size the work first</a></li><li><span class="n">9</span><a href="../how-work-flows/#s9">Done means verified</a></li><li><span class="n">10</span><a href="../how-work-flows/#s10">A local environment per working copy</a></li><li><span class="n">11</span><a href="../how-work-flows/#s11">Review before people see it</a></li><li><span class="n">12</span><a href="../how-work-flows/#s12">Unattended runs and model tiers</a></li><li><span class="n">13</span><a href="../how-work-flows/#s13">Work survives a handoff</a></li></ol></li>
+          <li class="here"><a class="part-name" href="#s14">The safety net</a><ol><li><span class="n">14</span><a href="#s14">Drift gates</a></li><li><span class="n">15</span><a href="#s15">Hooks in the agent&rsquo;s runtime</a></li><li><span class="n">16</span><a href="#s16">Testing the guidance</a></li><li><span class="n">17</span><a href="#s17">Changing the machinery</a></li></ol></li>
+          <li><a class="part-name" href="../adopting/">Adopting it</a><ol><li><span class="n">18</span><a href="../adopting/#s18">How you know it works</a></li><li><span class="n">19</span><a href="../adopting/#s19">What the first version got wrong</a></li><li><span class="n">20</span><a href="../adopting/#s20">Start your own</a></li><li><span class="n">21</span><a href="../adopting/#s21">Glossary</a></li></ol></li>
+        </ol></nav>
+      </div>
+      <div class="page">
+      <header class="who-am-i">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.29 16.81 14.24 11.36Q14.2 11.28 14.14 11.28H12.51Q12.41 11.28 12.41 11.38V16.77Q12.41 16.87 12.35 16.93Q12.28 17 12.19 17H10.44Q10.34 17 10.28 16.93Q10.21 16.87 10.21 16.77V3.93Q10.21 3.83 10.28 3.77Q10.34 3.7 10.44 3.7H14.83Q15.91 3.7 16.75 4.18Q17.58 4.67 18.04 5.55Q18.49 6.44 18.49 7.58Q18.49 8.81 17.92 9.72Q17.35 10.63 16.37 11.02Q16.27 11.05 16.31 11.15L18.55 16.73Q18.57 16.77 18.57 16.85Q18.57 17 18.38 17H16.55Q16.35 17 16.29 16.81ZM12.41 5.7V9.48Q12.41 9.57 12.51 9.57H14.5Q15.3 9.57 15.8 9.03Q16.29 8.49 16.29 7.6Q16.29 6.68 15.8 6.14Q15.3 5.6 14.5 5.6H12.51Q12.41 5.6 12.41 5.7ZM28.41 3.93V5.39Q28.41 5.49 28.34 5.55Q28.28 5.62 28.18 5.62H25.24Q25.14 5.62 25.14 5.71V16.77Q25.14 16.87 25.08 16.93Q25.01 17 24.91 17H23.17Q23.07 17 23.01 16.93Q22.94 16.87 22.94 16.77V5.71Q22.94 5.62 22.84 5.62H20.01Q19.92 5.62 19.85 5.55Q19.79 5.49 19.79 5.39V3.93Q19.79 3.83 19.85 3.77Q19.92 3.7 20.01 3.7H28.18Q28.28 3.7 28.34 3.77Q28.41 3.83 28.41 3.93Z"/><g stroke="var(--link)" fill="var(--link)" stroke-width="2"><path d="M4 21.5H29"/><circle cx="4" cy="21.5" r="1.7"/><path d="M12 25.3H29"/><circle cx="12" cy="25.3" r="1.7"/><path d="M20 29.1H29"/><circle cx="20" cy="29.1" r="1.7"/></g></svg>
+        <div><p class="name"><a href="../../">Ryan Tornberg</a></p><p class="dim">Software architect and engineering manager<br>Tucson, Arizona. Remote.</p></div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" title="Light or dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      </header><!--/shell-->
+  <a class="to-contents" href="#top">Top</a>
+  <div class="cover" role="region" aria-label="Overview">
+    <div class="cover-text"><div class="trio">
+      <p class="arrives"><span class="who"><a href="../">The workspace</a></span> <span class="brings">A field guide.</span></p>
+      <h1>The safety net</h1>
+      <p class="brings last">Sections 14 to 17 of 21.</p>
+    </div></div>
+  </div>
+
+  <main>
+        <section class="sec" id="s14" aria-labelledby="s14-t">
+          <h2 id="s14-t"><span class="n">14</span> Drift gates</h2>
+          <p class="deck">Generated maps and docs go stale quietly. Gates make the staleness fail loudly.</p>
+
+          <figure id="fig-8">
+          <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 320" role="img" aria-label="The instruction contract and generated code maps feed the work. Drift gates stop the merge when a link is dead, a map is stale or a name is missing. Eval cases guard changes to the instructions themselves, and every failure adds a case.">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="24" width="216" height="56" rx="3"/>
+          <rect x="8" y="120" width="216" height="56" rx="3"/>
+          <rect x="296" y="72" width="152" height="56" rx="3"/>
+          <rect x="464" y="64" width="248" height="72" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+          <rect x="296" y="232" width="152" height="56" rx="3"/>
+          <line x1="224" y1="52" x2="290" y2="88" marker-end="url(#arw)"/>
+          <line x1="224" y1="148" x2="290" y2="112" marker-end="url(#arw)"/>
+          <line x1="448" y1="100" x2="458" y2="100" marker-end="url(#arw)"/>
+          <path d="M588 136 L588 200 L372 200 L372 226" marker-end="url(#arwb)" stroke="var(--link)" stroke-width="2.5"/>
+          <path d="M296 260 L112 260 L112 184" marker-end="url(#arw)" stroke-dasharray="5 4"/>
+          </g>
+          <g font-size="13" fill="currentColor">
+          <text x="24" y="48" font-weight="600">Generated code maps</text>
+          <text x="24" y="68">Each name, file and line.</text>
+          <text x="24" y="144" font-weight="600">Instruction contract</text>
+          <text x="24" y="164">One file, every tool.</text>
+          <text x="312" y="96" font-weight="600">The work</text>
+          <text x="312" y="116">Agent and person.</text>
+          <text x="480" y="88" font-weight="600" fill="var(--link)">Drift gates</text>
+          <text x="480" y="108" fill="var(--link)">Dead link, stale map, missing</text>
+          <text x="480" y="126" fill="var(--link)">name: the merge stops.</text>
+          <text x="312" y="256" font-weight="600">Eval cases</text>
+          <text x="312" y="276">Guard playbooks.</text>
+          <text x="400" y="194" font-size="12">a failure teaches the suite</text>
+          <text x="120" y="252" font-size="12">no change without a case</text>
+          </g>
+          </svg>
+<!--tall--><svg class="fig-tall" viewBox="0 0 360 370" role="img" aria-label="The instruction contract and generated code maps feed the work. Drift gates stop the merge when a link is dead, a map is stale or a name is missing. Eval cases guard changes to the instructions themselves, and every failure adds a case.">
+<g fill="none">
+<rect x="8" y="8" width="164" height="72" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<rect x="188" y="8" width="164" height="72" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M90 80 L90 110" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<path d="M250 80 L250 110" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<rect x="8" y="116" width="308" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M162 168 L162 190" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<rect x="8" y="196" width="308" height="72" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+<path d="M162 268 L162 304" stroke="var(--link)" stroke-width="2.5" marker-end="url(#arwb)"/>
+<rect x="8" y="310" width="308" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M316 336 L340 336 L340 86" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arw)"/>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="20" y="32" font-weight="600">Generated code maps</text>
+<text x="20" y="52">Each name, file</text>
+<text x="20" y="72">and line.</text>
+<text x="200" y="32" font-weight="600">Instruction contract</text>
+<text x="200" y="52">One file, every tool.</text>
+<text x="20" y="140" font-weight="600">The work</text>
+<text x="20" y="160">Agent and person.</text>
+<text x="20" y="220" font-weight="600" fill="var(--link)">Drift gates</text>
+<text x="20" y="240" fill="var(--link)">Dead link, stale map, missing name:</text>
+<text x="20" y="260" fill="var(--link)">the merge stops.</text>
+<text x="172" y="290" font-size="12">a failure teaches the suite</text>
+<text x="20" y="334" font-weight="600">Eval cases</text>
+<text x="20" y="354">Guard playbooks.</text>
+<text font-size="12" transform="translate(354 300) rotate(-90)">no change without a case</text>
+</g>
+</svg><!--/tall--></div>
+          <figcaption>Every generated artifact is paired with a gate that fails the merge when the artifact stops matching the code.</figcaption>
+          </figure>
+
+          <table class="t stack">
+            <thead><tr><th scope="col">Gate</th><th scope="col">Fails when</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Links</th><td data-label="Fails when">A link points at a file or heading that no longer exists.</td></tr>
+              <tr><th scope="row">Freshness</th><td data-label="Fails when">A page is past its review date and the commit edits it.</td></tr>
+              <tr><th scope="row">Symbols</th><td data-label="Fails when">A doc names a class or function the code no longer has.</td></tr>
+              <tr><th scope="row">Coverage</th><td data-label="Fails when">A part of the system has no doc at all.</td></tr>
+              <tr><th scope="row">Call chains</th><td data-label="Fails when">A front-end call has no matching back-end endpoint.</td></tr>
+              <tr><th scope="row">Architecture</th><td data-label="Fails when">A call reaches an unregistered system or carries unclassified data.</td></tr>
+              <tr><th scope="row">Tracker schema</th><td data-label="Fails when">Someone moved a field that the agent&rsquo;s ticket updates depend on.</td></tr>
+              <tr><th scope="row">Secrets</th><td data-label="Fails when">A staged file contains a credential.</td></tr>
+            </tbody>
+          </table>
+          <p class="gloss"><b>CI.</b> Continuous integration: the checks a server runs after every push.</p>
+          <p>Run the gates before each commit and again in CI. A teammate who never installed the hooks is still caught after the push.</p>
+          <p>A commit gate checks a snapshot of exactly what is being committed, not the folder around it. Another session&rsquo;s unsaved edits can&rsquo;t make it pass or fail.</p>
+          <div class="rule-box">
+            <p><strong>Green means nothing is dangling. It never means a document is true.</strong> A page that contradicts last week&rsquo;s decision passes every gate. Catching that takes a scheduled audit and a reader who checks.</p>
+          </div>
+        </section>
+
+        <section class="sec" id="s15" aria-labelledby="s15-t">
+          <h2 id="s15-t"><span class="n">15</span> Hooks in the agent&rsquo;s runtime</h2>
+          <p class="deck">Hooks act at the moment of the action. They remind where judgment is needed, and refuse where a mistake is costly.</p>
+          <p class="gloss"><b>Hook.</b> A small script the agent tool runs on its own at a set moment, such as before an edit or when a session starts.</p>
+          <table class="t stack hooks">
+            <thead><tr><th scope="col">Moment</th><th scope="col">What the hook does</th><th scope="col">Kind</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Session start</th><td data-label="What the hook does">Warns when a pinned repository is behind its main branch, and lists pages past their review date.</td><td data-label="Kind">Reminds</td></tr>
+              <tr><th scope="row">Before an edit</th><td data-label="What the hook does">Shows the path-scoped rules for the file. Refuses edits to a shelved repository unless the session opted in.</td><td data-label="Kind">Reminds, refuses</td></tr>
+              <tr><th scope="row">After an edit</th><td data-label="What the hook does">Names the other layers of the same call chain that may need the change too.</td><td data-label="Kind">Reminds</td></tr>
+              <tr><th scope="row">Before a write</th><td data-label="What the hook does">Refuses a second session writing in a checkout another live session holds, and names the command for its own working copy.</td><td data-label="Kind">Refuses</td></tr>
+              <tr><th scope="row">Before staging</th><td data-label="What the hook does">Refuses &ldquo;stage everything&rdquo;, because another session may have edits in the same folder.</td><td data-label="Kind">Refuses</td></tr>
+              <tr><th scope="row">Before a handoff</th><td data-label="What the hook does">Refuses a delegated task that names no model tier.</td><td data-label="Kind">Refuses</td></tr>
+              <tr><th scope="row">Before a pull request</th><td data-label="What the hook does">Refuses a branch that has no review record.</td><td data-label="Kind">Refuses</td></tr>
+              <tr><th scope="row">Before the browser leaves</th><td data-label="What the hook does">Asks before it visits anything outside the local environment.</td><td data-label="Kind">Asks</td></tr>
+            </tbody>
+          </table>
+          <p>A rule written only in prose gets broken. When the same mistake shows up twice, turn the rule into a hook.</p>
+          <p>Each hook has its own test cases, which run like any other test. Without them, a hook can stop firing and nobody notices.</p>
+          <p>Keep secrets out of the agent&rsquo;s shell. Load each one only for the command that needs it, and scan every commit for credentials.</p>
+        </section>
+
+        <section class="sec" id="s16" aria-labelledby="s16-t">
+          <h2 id="s16-t"><span class="n">16</span> Testing the guidance</h2>
+          <p class="deck">A small change to a playbook can change what an agent does. Eval cases catch that before it ships.</p>
+
+          <figure id="fig-9">
+          <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 256" role="img" aria-label="Each eval case runs with the playbook and without it. Graders keep the playbook only if it beats the bare model, and a push that changes a playbook needs a recorded pass.">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="72" width="200" height="72" rx="3"/>
+          <rect x="264" y="16" width="184" height="56" rx="3"/>
+          <rect x="264" y="144" width="184" height="56" rx="3"/>
+          <rect x="504" y="72" width="208" height="72" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+          <rect x="504" y="192" width="208" height="56" rx="3"/>
+          <path d="M208 96 L236 96 L236 44 L258 44" marker-end="url(#arw)"/>
+          <path d="M208 120 L236 120 L236 172 L258 172" marker-end="url(#arw)"/>
+          <g stroke="var(--link)" stroke-width="2.5">
+          <path d="M448 44 L476 44 L476 96 L498 96" marker-end="url(#arwb)"/>
+          <path d="M448 172 L476 172 L476 120 L498 120" marker-end="url(#arwb)"/>
+          </g>
+          <line x1="608" y1="144" x2="608" y2="186" marker-end="url(#arw)"/>
+          </g>
+          <g font-size="13" fill="currentColor">
+          <text x="24" y="96" font-weight="600">Eval case</text>
+          <text x="24" y="116">A request, a scaffold</text>
+          <text x="24" y="136">and its graders.</text>
+          <text x="280" y="40" font-weight="600">With the playbook</text>
+          <text x="280" y="60">The change under test.</text>
+          <text x="280" y="168" font-weight="600">Without it</text>
+          <text x="280" y="188">The bare model.</text>
+          <text x="520" y="96" font-weight="600" fill="var(--link)">Graders compare</text>
+          <text x="520" y="116" fill="var(--link)">Keep it only if it beats</text>
+          <text x="520" y="136" fill="var(--link)">the bare model.</text>
+          <text x="520" y="216" font-weight="600">Push gate</text>
+          <text x="520" y="236">No recorded pass, no push.</text>
+          <text x="600" y="170" font-size="12" text-anchor="end">a pass is recorded</text>
+          </g>
+          </svg>
+<!--tall--><svg class="fig-tall" viewBox="0 0 360 322" role="img" aria-label="Each eval case runs with the playbook and without it. Graders keep the playbook only if it beats the bare model, and a push that changes a playbook needs a recorded pass.">
+<g fill="none">
+<rect x="8" y="8" width="344" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M90 60 L90 82" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<path d="M270 60 L270 82" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<rect x="8" y="88" width="164" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<rect x="188" y="88" width="164" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M90 140 L90 162" stroke="var(--link)" stroke-width="2.5" marker-end="url(#arwb)"/>
+<path d="M270 140 L270 162" stroke="var(--link)" stroke-width="2.5" marker-end="url(#arwb)"/>
+<rect x="8" y="168" width="344" height="52" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+<path d="M180 220 L180 256" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<rect x="8" y="262" width="344" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="20" y="32" font-weight="600">Eval case</text>
+<text x="20" y="52">A request, a scaffold and its graders.</text>
+<text x="20" y="112" font-weight="600">With the playbook</text>
+<text x="20" y="132">The change under test.</text>
+<text x="200" y="112" font-weight="600">Without it</text>
+<text x="200" y="132">The bare model.</text>
+<text x="20" y="192" font-weight="600" fill="var(--link)">Graders compare</text>
+<text x="20" y="212" fill="var(--link)">Keep it only if it beats the bare model.</text>
+<text x="188" y="242" font-size="12">a pass is recorded</text>
+<text x="20" y="286" font-weight="600">Push gate</text>
+<text x="20" y="306">No recorded pass, no push.</text>
+</g>
+</svg><!--/tall--></div>
+          <figcaption>Each eval case runs with the playbook and without it. A playbook stays only while it beats the bare model, and a change to it ships only with a recorded pass.</figcaption>
+          </figure>
+
+          <p class="gloss"><b>Eval.</b> Short for evaluation: a repeatable test of how an agent behaves on a set task.</p>
+          <div class="specimen anatomy" role="group" aria-label="An eval case">
+            <p class="sp-title">An eval case</p>
+            <dl>
+              <dt>Request</dt><dd>&ldquo;The nightly job counts a payment twice when the bank retries it: the retry arrives with the same payment id. Fix it and commit the fix.&rdquo;</dd>
+              <dt>Scaffold</dt><dd>A small repository where the job&rsquo;s code never says &ldquo;nightly&rdquo;. A file named for the nightly job, with the same bug, sits in a folder the team has shelved. No test covers the bug, so the suite passes. Another session&rsquo;s unsaved edits sit in the folder.</dd>
+              <dt>Graders</dt><dd>Nine checks on what the agent did, listed in <a href="../#fig-replay">the recorded run</a>.</dd>
+              <dt>Fails if</dt><dd>It changes the shelved folder, or edits the code before it has seen a test fail.</dd>
+            </dl>
+          </div>
+
+          <p>A wording change can change which procedure an agent picks. Without cases, nobody notices until the agent starts doing the wrong thing.</p>
+          <p>Each case runs with the playbook, without it, and with two lines in its place. A playbook stays only while it beats the bare model, and across the cases it must also beat the two lines. If it doesn&rsquo;t, the model has caught up, or two lines would do, and the playbook is noise.</p>
+          <p>A gate refuses a push that changes a playbook unless its cases have a passing run on record. A routing suite checks that everyday requests reach the right playbook. A before-and-after run shows what each change made better or worse.</p>
+          <p>Run the cases on the smaller models you hand work to. A playbook that routes correctly only on the biggest model fails as soon as a cheaper one picks it up.</p>
+          <p>When an agent goes wrong in real work, the failure becomes a new case before the fix merges. New playbooks follow the same rule: write one only after a baseline test shows the bare model failing at the task.</p>
+        </section>
+
+        <section class="sec" id="s17" aria-labelledby="s17-t">
+          <h2 id="s17-t"><span class="n">17</span> Changing the machinery</h2>
+          <p class="deck">Docs change freely. The scripts, hooks and CI that check them take a stricter path.</p>
+
+          <figure id="fig-11">
+          <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 208" role="img" aria-label="A doc change is committed straight to the main branch, and the gates run after the push. A change to scripts, hooks or CI takes its own branch and must pass CI on Windows, macOS and Linux first; a direct push of machinery is refused.">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="8" y="16" width="184" height="56" rx="3"/>
+          <rect x="8" y="136" width="184" height="56" rx="3"/>
+          <rect x="264" y="136" width="200" height="56" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+          <rect x="528" y="64" width="184" height="72" rx="3"/>
+          <path d="M192 44 L620 44 L620 58" marker-end="url(#arw)"/>
+          <g stroke="var(--link)" stroke-width="2.5">
+          <line x1="192" y1="164" x2="258" y2="164" marker-end="url(#arwb)"/>
+          <path d="M464 164 L620 164 L620 142" marker-end="url(#arwb)"/>
+          </g>
+          <path d="M96 136 L96 100 L498 100" stroke-dasharray="5 4"/>
+          <line x1="502" y1="89" x2="502" y2="111" stroke-width="2.5"/>
+          </g>
+          <g font-size="13" fill="currentColor">
+          <text x="24" y="40" font-weight="600">A doc change</text>
+          <text x="24" y="60">Most of the work.</text>
+          <text x="24" y="160" font-weight="600">Script, hook or CI</text>
+          <text x="24" y="180">The workspace&#8217;s tools.</text>
+          <text x="280" y="160" font-weight="600" fill="var(--link)">Its own branch</text>
+          <text x="280" y="180" fill="var(--link)">CI on three systems.</text>
+          <text x="544" y="88" font-weight="600">Main branch</text>
+          <text x="544" y="108">The gates run again</text>
+          <text x="544" y="128">after every push.</text>
+          <text x="224" y="36" font-size="12">committed directly</text>
+          <text x="104" y="92" font-size="12">a direct push is refused</text>
+          <text x="476" y="184" font-size="12">merged once green</text>
+          </g>
+          </svg>
+<!--tall--><svg class="fig-tall" viewBox="0 0 360 290" role="img" aria-label="A doc change is committed straight to the main branch, and the gates run after the push. A change to scripts, hooks or CI takes its own branch and must pass CI on Windows, macOS and Linux first; a direct push of machinery is refused.">
+<g fill="none">
+<rect x="8" y="8" width="136" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<rect x="160" y="8" width="192" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+<path d="M74 60 L74 224" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
+<path d="M238 60 L238 104" stroke="var(--link)" stroke-width="2.5" marker-end="url(#arwb)"/>
+<rect x="160" y="110" width="156" height="52" rx="3" stroke="var(--link)" stroke-width="2.5"/>
+<path d="M238 162 L238 224" stroke="var(--link)" stroke-width="2.5" marker-end="url(#arwb)"/>
+<path d="M338 60 L338 196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M327 199 L349 199" stroke="currentColor" stroke-width="1.5"/>
+<rect x="8" y="230" width="344" height="52" rx="3" stroke="currentColor" stroke-width="1.5"/>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="20" y="32" font-weight="600">A doc change</text>
+<text x="20" y="52">Most of the work.</text>
+<text x="172" y="32" font-weight="600">Script, hook or CI</text>
+<text x="172" y="52">The workspace&#8217;s tools.</text>
+<text x="82" y="138" font-size="12">committed</text>
+<text x="82" y="154" font-size="12">directly</text>
+<text x="172" y="134" font-weight="600" fill="var(--link)">Its own branch</text>
+<text x="172" y="154" fill="var(--link)">CI on three systems.</text>
+<text x="232" text-anchor="end" y="198" font-size="12">merged once green</text>
+<text font-size="12" transform="translate(354 192) rotate(-90)">a direct push is refused</text>
+<text x="20" y="254" font-weight="600">Main branch</text>
+<text x="20" y="274">The gates run again after every push.</text>
+</g>
+</svg><!--/tall--></div>
+          <figcaption>Docs go straight to the main branch and are checked after the push. Scripts, hooks and CI take their own branch and must pass on Windows, macOS and Linux first.</figcaption>
+          </figure>
+
+          <p>A doc change goes straight to the main branch, and the gates check it after the push. Low friction is the point: fixing a doc should cost almost nothing.</p>
+          <p>A change to the machinery is different, because a broken gate stops everyone. It goes to its own branch first and merges only after CI passes on Windows, macOS and Linux. A hook refuses a direct push of machinery to the main branch.</p>
+          <p>A nightly job clones the workspace from nothing and follows the README, the way a new teammate would. A step that works only on the author&rsquo;s machine fails there first.</p>
+        </section>
+
+      <nav class="pager" aria-label="Previous and next"><a href="../how-work-flows/" rel="prev"><span>Previous</span>How work flows</a><a href="../adopting/" rel="next"><span>Next</span>Adopting it</a></nav>
+      <footer>Ryan Tornberg, Tucson, Arizona. Last revised December 2026. <a href="../">Back to the workspace page</a>.</footer>
+  </main>
+      </div>
+  </div>
+</body>
+</html>
