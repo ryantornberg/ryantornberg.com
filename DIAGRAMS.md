@@ -58,7 +58,7 @@ Explanations belong in the caption, never in the drawing.
 
 ## 8. Figure numbering and captions
 
-Figures are numbered automatically by CSS (`counter(figure)`), so inserting one never renumbers anything by hand. The caption:
+Figures are numbered automatically by CSS (`counter(figure)`), so inserting one never renumbers anything by hand. Numbers start at 1 on each page, so refer to a figure on another page by its subject and a link, never by its number. The caption:
 
 - states the claim, e.g. "Two of the three sources maintain themselves; the third has no home unless someone gives it one";
 - never says "Diagram showing…" or repeats the heading;
@@ -95,6 +95,7 @@ A chart follows every rule above, plus these:
 
 `play.js` holds the runs of the home page's drawings. It finds a box by its bold words and a line by its `data-e` name, so the wide and the portrait drawing share one run.
 
+- **The workspace overview and the digest's six moments play too**, through `workspace/replay.js`. Their steps are `data-n` numbers in the markup, and `data-step-names` holds what each step says.
 - **A run starts only when the reader presses Play, picks a run or chooses a box.** Play can be paused, and stops at the last step.
 - **Each step lights the box that acts and the line that led to it**, and says in one or two sentences what happens. The sentence claims nothing the caption or the drawing does not support.
 - **A failure is a run of its own.** The step where it stops turns red, and the sentence says what happens to the work.
