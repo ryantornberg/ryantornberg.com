@@ -1,15 +1,16 @@
 # ryantornberg.com
 
-Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has four scripts: `theme.js`, the light and dark theme toggle; `workspace/replay.js`, which steps through the recorded-run figure and the overview sheet one press at a time; `workspace/rail.js`, which builds the Sections menu and the rail on the long pages; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
+Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has five scripts: `theme.js`, the light and dark theme toggle; `play.js`, which plays and steps the home page's drawings and moves its year slider; `workspace/replay.js`, which steps through the recorded-run figure and the overview sheet one press at a time; `workspace/rail.js`, which builds the Sections menu and the list of sections under the site menu on the long pages; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
 
 ## Pages
 
 - `index.html`: the home page.
 - `workspace/index.html`: the agent workspace field guide.
 - `workspace/parts/index.html`: the parts list. A script writes it from its rows; do not edit it by hand.
-- `digest/index.html`: how the morning digest is built. It uses `styles.css` plus `digest/digest.css`.
+- `digest/index.html`: how the morning digest is built.
+- `privacy/index.html`: the privacy page for the digest's Google sign-in.
 
-The home page uses `sheet.css`; the workspace page uses `styles.css`, whose last block gives it the same drawing-sheet look. Both share `theme.js`. Each page loads its stylesheet and scripts with a `?v=` date on the address. Change that value in every page that loads it whenever one of those files changes, so a browser never pairs a new page with an old stylesheet or script. Figures follow `DIAGRAMS.md`.
+Every page uses one stylesheet, `site.css`, and `theme.js`. The menu and the header are pasted into each page because there is no build step, so change them together; the parts page copies them from the workspace page. Type is the reader's system font. The menu icons are from Carbon (`@carbon/icons`, Apache-2.0). Each page loads its stylesheet and scripts with a `?v=` date on the address. Change that value in every page that loads it whenever one of those files changes, so a browser never pairs a new page with an old stylesheet or script. Figures follow `DIAGRAMS.md`.
 
 ## Preview locally
 

@@ -20,7 +20,7 @@ Density ceiling: about seven boxes. Past that, split the figure or raise the lev
 
 - **Grid:** all coordinates land on multiples of 4; prefer 8. Shared baselines and equal gaps are most of what makes a drawing look deliberate.
 - **viewBox:** width 720 or 780; height to fit content. Never a preset aspect ratio.
-- **Boxes:** height 56 (two text lines) or 72 (three); `rx="3"`; stroke 1.5.
+- **Boxes:** height 56 (two text lines) or 72 (three); `rx="3"` in the markup, drawn at 8 by `site.css`; stroke 1.5.
 - **Gaps:** 40 or more between a box edge and the next element. Text starts 16 inside its box.
 - **Lines:** orthogonal or a single clean diagonal. No curves except a rounded feedback path.
 
@@ -32,7 +32,7 @@ Density ceiling: about seven boxes. Past that, split the figure or raise the lev
 | Box body | 13 | 400 |
 | Arrow or annotation label | 12 | 400 |
 
-Font is the page's system sans, not the body serif — labels are interface text, not prose. Text never goes below 12 in the viewBox, and a label must fit inside its box: roughly `(box width - 32) / 6.5` characters per line at size 13.
+Font is the page's system font. It differs between machines, so leave room at the right of a label. Text never goes below 12 in the viewBox, and a label must fit inside its box: roughly `(box width - 32) / 6.5` characters per line at size 13.
 
 Explanations belong in the caption, never in the drawing.
 
@@ -54,7 +54,7 @@ Explanations belong in the caption, never in the drawing.
 - Figures sit in a horizontally scrollable wrapper so labels never shrink below about 11 rendered pixels on a phone. A diagram that scrolls is better than one that is unreadable.
 - `role="img"` plus `aria-label` on every `<svg>`, carrying the **same claim as the caption** in one sentence. A screen reader user gets the claim, not a list of shapes.
 - Contrast meets WCAG AA in both themes; the accent is checked on both grounds.
-- No `<script>`, `<style>`, or `<foreignObject>` inside a figure. A diagram is complete with no script; a script may only step through or highlight what is already drawn.
+- No `<script>`, `<style>`, or `<foreignObject>` inside a figure. A diagram is complete with no script; a script may only play, step through or highlight what is already drawn.
 
 ## 8. Figure numbering and captions
 
@@ -87,6 +87,16 @@ A chart follows every rule above, plus these:
 - **Nothing moves on its own.** A change follows a button press, a pointer or keyboard focus.
 - **On the overview sheet the rest recedes and is never hidden.** Parts that are not current take the muted color, so every box stays a readable link and the drawing keeps its height.
 - **Reduced motion is respected.** Fades run only under `prefers-reduced-motion: no-preference`.
-- **A control never looks like part of a drawing.** Drawings use square-cornered outlined boxes, so the controls that step a drawing are set like the page's links, and a floating button is a rounded pill with a shadow.
+- **A control never looks like part of a drawing.** A drawing's boxes are outlined and empty. A control is a filled pill or plain accent text, in its own row or panel outside the drawing, and a floating button is a pill with a shadow.
 - **An arrow between rows meets the row it joins at its middle**, from the gap between boxes, unless it really comes from one box. A step that lights the arrow must not suggest one box feeds another.
 - **A layer that is off hides its lines, never its boxes.** A box with no line left recedes to the muted color. The controls are plain checkboxes above the drawing, and every layer starts on.
+
+## 12. Playing a drawing
+
+`play.js` holds the runs of the home page's drawings. It finds a box by its bold words and a line by its `data-e` name, so the wide and the portrait drawing share one run.
+
+- **A run starts only when the reader presses Play, picks a run or chooses a box.** Play can be paused, and stops at the last step.
+- **Each step lights the box that acts and the line that led to it**, and says in one or two sentences what happens. The sentence claims nothing the caption or the drawing does not support.
+- **A failure is a run of its own.** The step where it stops turns red, and the sentence says what happens to the work.
+- **Rename a box or a line in both drawings and in `play.js` together.** The site checks fail when a step lights nothing.
+- **The dashes move along a lit line only while a run plays**, and never under reduced motion.
