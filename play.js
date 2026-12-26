@@ -54,9 +54,9 @@ for (const [id, { runs }] of Object.entries(FIGS)) {
     }
   }
   let run = Object.keys(runs)[0], at = -1, timer = 0;
-  const bar = el("div", "player"), seg = el("div", "seg"), row = el("div", "ctl"), say = el("p", "say");
+  const bar = el("div", "player"), seg = el("div", "seg tray"), row = el("div", "ctl"), say = el("p", "say");
   say.setAttribute("aria-live", "polite");
-  const back = el("button", "step", "Back"), play = el("button", "go"), next = el("button", "step", "Next"), dots = el("span", "dots");
+  const back = el("button", "step btn quiet", "Back"), play = el("button", "go btn"), next = el("button", "step btn quiet", "Next"), dots = el("span", "dots");
   const names = Object.keys(runs);
   if (names.length > 1) for (const n of names) { const b = el("button", "", n); b.onclick = () => { run = n; at = 0; start(); }; seg.append(b); }
   row.append(play, back, next, dots); bar.append(...(names.length > 1 ? [seg] : []), row, say); fig.querySelector(".plate").after(bar);
