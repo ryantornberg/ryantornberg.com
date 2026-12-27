@@ -115,7 +115,7 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 .replay{font-size:var(--size-detail)}.replay-req{margin-bottom:14px;max-width:46em;font-size:var(--size-text)}
 .replay-arms{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:20px}.replay-t{font-weight:var(--weight-bold);color:var(--color-strong);margin-bottom:4px}
 .replay-arms .line{margin-top:12px}.replay-arms .line>li{padding-bottom:16px}.replay-arms .stop::before{top:0}
-.replay-arms .line{counter-reset:step}.replay-arms .line>li{counter-increment:step}.replay-arms .stop{padding-left:28px}.replay-arms .stop::after{content:counter(step);position:absolute;left:0;top:0;color:var(--color-text-muted);font-weight:var(--weight-small);font-variant-numeric:tabular-nums}
+ol.line:not(.flow){counter-reset:step}ol.line:not(.flow)>li{counter-increment:step}ol.line:not(.flow) .stop{padding-left:28px}ol.line:not(.flow) .stop::after{content:counter(step);position:absolute;left:0;top:0;color:var(--color-text-muted);font-weight:var(--weight-small);font-variant-numeric:tabular-nums}
 .replay .line>li.is-current{background-size:var(--width-line) 12px}.replay .line>li.start.is-current{background-size:0 0}.replay .is-current .stop::before{background:var(--color-strong);box-shadow:0 0 0 4px var(--color-page)}
 .replay-grades :is(th,td){padding-block:8px}.replay-grades tbody th{color:inherit;font-weight:inherit}
 .replay-grades .fail{color:var(--color-error);font-weight:var(--weight-bold)}.replay .is-pending{visibility:hidden}.replay :is(li,td).is-current{color:var(--color-accent);font-weight:var(--weight-bold)}.replay td.fail.is-current{color:var(--color-error)}
