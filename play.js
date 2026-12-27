@@ -73,6 +73,9 @@ for (const [id, { runs }] of Object.entries(FIGS)) {
     dots.textContent = at < 0 ? "" : `${at + 1} of ${runs[run].length}`;
     back.disabled = at < 1; next.disabled = at >= runs[run].length - 1;
     play.textContent = timer ? "Pause" : "Play";
+    // On a phone a drawing is taller than the screen: bring the lit box into view, unless the reader has moved on.
+    const box = step && boxes.find(b => on.includes(b.name) && b.parts[0].getClientRects().length), at_ = bar.getBoundingClientRect();
+    if (box && at_.top < innerHeight && at_.bottom > 0) box.parts[0].scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }
   const stop = () => { clearInterval(timer); timer = 0; };
   const draw = () => show(at < 0 ? null : runs[run][at]);
@@ -104,7 +107,7 @@ const paint = () => {
   const did = ["writing code", y >= 2012 && "leading architecture", y >= 2020 && "managing people"].filter(Boolean);
   const list = did.length > 1 ? did.slice(0, -1).join(", ") + " and " + did.at(-1) : did[0];
   year.textContent = y; say.textContent = `${JOBS[i][1]}: ${list}.`; slide.setAttribute("aria-valuetext", `${y}, ${say.textContent}`);
-  for (const [l, tall] of pins) { const p = tall ? 12 + (y - 1999 + .5) * 16 : 8 + (y - 1999 + .5) * 36; for (const [k, v] of Object.entries(tall ? { x1: 44, x2: 350, y1: p, y2: p } : { x1: p, x2: p, y1: 2, y2: 190 })) l.setAttribute(k, v); }
+  for (const [l, tall] of pins) { const p = 8 + (y - 1999 + .5) * (tall ? 12.4 : 36); for (const [k, v] of Object.entries({ x1: p, x2: p, y1: tall ? 18 : 2, y2: tall ? 206 : 190 })) l.setAttribute(k, v); }
 };
 slide.addEventListener("input", paint); paint();
 }

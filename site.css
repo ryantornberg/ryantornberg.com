@@ -13,6 +13,8 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 .who-am-i h1,.who-am-i .name{font-size:var(--size-lede);font-weight:var(--weight-heading);line-height:1.25;color:var(--color-strong)}.who-am-i h1{font-size:var(--size-h2)}
 .name a{color:inherit;text-decoration:none}.name a:hover{text-decoration:underline}
 .mark{width:56px;height:56px;flex:none;color:var(--color-strong)}
+/* His role stays on one line on a 390-pixel phone. */
+@media(max-width:400px){.who-am-i .dim{font-size:var(--size-small)}}
 /* A panel that a button opens: Settings, and the list of sections */
 .panel{position:absolute;inset:auto;margin:0;padding:16px;border:var(--width-outline) solid var(--color-strong);border-radius:var(--corner);background:var(--color-panel);color:var(--color-text)}
 @supports not selector(:popover-open){.panel{display:none}}
@@ -136,10 +138,10 @@ ol.line:not(.flow){counter-reset:step}ol.line:not(.flow)>li{counter-increment:st
 @media(max-width:1000px){.home #fig-1 .fig-wide{display:none}.home #fig-1 .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}}
 @media(max-width:760px){.has-tall .fig-wide{display:none}.has-tall .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}
 .page{padding-top:20px}html{scroll-padding-bottom:80px}
-/* A drawing's player stays at the bottom of a phone, so a box in focus stops above it. */
+/* Once a drawing plays, its player stays at the bottom of a phone, so a box in focus stops above it. */
 html:has(.player){scroll-padding-bottom:260px}
 .who-am-i{display:grid;grid-template-columns:56px 1fr auto;gap:0 14px}.who-am-i>div:not(.panel){display:contents}.mark{grid-row:1/3}.who-am-i>div:not(.panel) .dim{grid-column:2/4}.who-am-i>.btn{grid-column:3;grid-row:1}.who-am-i :is(h1,.name){align-self:center}
-.player:not(.years){position:sticky;z-index:3;bottom:8px}.say{min-height:4.4em}.years .say,.overview [data-replay-status]{min-height:2.9em}
+.live .player{position:sticky;z-index:3;bottom:8px}.live .say{min-height:4.4em}.say{min-height:0}.years .say,.overview [data-replay-status]{min-height:2.9em}
 .band,.tracks,.pager{margin-top:56px}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
 .specimen dl,.glossary,.replay-arms{grid-template-columns:minmax(0,1fr);gap:0}.specimen dd{margin-bottom:10px}.glossary dt{padding-bottom:0}.glossary dd,.glossary dt:first-child+dd{border-top:0;padding-top:2px}.replay-arms{gap:16px}}
 @media print{.strip,.to-contents,.panel,.player,.replay-controls,.layer-controls,[data-settings]{display:none}}
