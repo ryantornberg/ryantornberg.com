@@ -130,6 +130,8 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 
 @media(max-width:760px){.has-tall .fig-wide{display:none}.has-tall .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}
 .page{padding-top:20px}html{scroll-padding-bottom:80px}
+/* A drawing's player stays at the bottom of a phone, so a box in focus stops above it. */
+html:has(.player){scroll-padding-bottom:260px}
 .who-am-i{display:grid;grid-template-columns:56px 1fr auto;gap:0 14px}.who-am-i>div:not(.panel){display:contents}.mark{grid-row:1/3}.who-am-i>div:not(.panel) .dim{grid-column:2/4}.who-am-i>.btn{grid-column:3;grid-row:1}.who-am-i :is(h1,.name){align-self:center}
 .player:not(.years){position:sticky;z-index:3;bottom:8px}.say{min-height:4.4em}.years .say,.overview [data-replay-status]{min-height:2.9em}
 .band,.tracks,.pager{margin-top:56px}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
