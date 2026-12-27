@@ -63,7 +63,7 @@ Explanations belong in the caption, never in the drawing.
 
 ## 8. Figure numbering and captions
 
-The home page's career drawing has no caption and no number: its labels say it all. Every other figure has both. Figures are numbered automatically by CSS (`counter(f)`), so inserting one never renumbers anything by hand. Numbers start at 1 on each page, so refer to a figure on another page by its subject and a link, never by its number. The caption:
+The home page's career drawing has no caption and no number: its labels say it all. Every other figure has both. On the home page each figure also opens with a rule and a short heading, with its caption under them and its player last, so it is clear where one ends and the next starts. Figures are numbered automatically by CSS (`counter(f)`), so inserting one never renumbers anything by hand. Numbers start at 1 on each page, so refer to a figure on another page by its subject and a link, never by its number. The caption:
 
 - states the claim, e.g. "Two of the three sources maintain themselves; the third has no home unless someone gives it one";
 - never says "Diagram showing…" or repeats the heading;

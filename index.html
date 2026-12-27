@@ -16,11 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="look.css?v=20261227d">
-  <link rel="stylesheet" href="site.css?v=20261227d">
+  <link rel="stylesheet" href="look.css?v=20261227e">
+  <link rel="stylesheet" href="site.css?v=20261227e">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script src="theme.js?v=20261227d" defer></script>
-  <script src="play.js?v=20261227d" defer></script>
+  <script src="theme.js?v=20261227e" defer></script>
+  <script src="play.js?v=20261227e" defer></script>
 </head>
 <body id="top">
     <!--shell--><div class="strip"><nav class="wrap" aria-label="Site">
@@ -108,6 +108,7 @@
         <h2 id="drawings-h">Drawings</h2>
         <p class="under">Four mechanisms from my work. <a href="workspace/">The workspace guide</a> has twelve more, and one of them <a href="workspace/#fig-replay">steps through a recorded agent run</a>. The <a href="digest/">digest page</a> draws how my morning podcast is built.</p>
         <figure id="fig-2">
+        <figcaption><h3>Architecture drawings made from one model</h3><p>Every architecture view is generated from one text model, which a commit gate checks against the systems register. Every call in the model names the class of data it carries.</p></figcaption>
         <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 312" role="img" aria-label="An architecture model kept as text in the repository is drawn from the systems register and checked against it on every commit. The network map, the diagrams in the docs and the impact lookup are all generated from the model, and every call in it names the class of data it carries.">
                 <g fill="none" stroke="currentColor" stroke-width="1.5">
         <rect x="8" y="16" width="264" height="56" rx="3"/>
@@ -183,9 +184,9 @@
 <text x="68" y="416">Who calls this? What data crosses?</text>
 </g>
 </svg><!--/tall--></div>
-        <figcaption>Every architecture view is generated from one text model, which a commit gate checks against the systems register. Every call in the model names the class of data it carries.</figcaption>
         </figure>
         <figure id="fig-3">
+        <figcaption><h3>A delivery is saved first</h3><p>The API saves a completed delivery before anything posts it to the pharmacy, so a slow or failed post no longer loses the work. A delivery that fails is kept with its error, to be pulled up and resolved. A partner delivery company now sends its deliveries the same way.</p></figcaption>
         <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 296" role="img" aria-label="The delivery app sends each completed delivery to the mobile API, which saves it before anything else and then answers the app. A background service, the delivery processor, validates it with the logic for that app version and posts it to the pharmacy database in one transaction. A delivery that fails or is invalid is kept with its error, so it can be pulled up and resolved. A partner delivery company now sends its deliveries through the same API.">
         <g fill="none" stroke="currentColor" stroke-width="1.5">
         <rect x="8" y="16" width="200" height="72" rx="3"/>
@@ -261,9 +262,9 @@
 <text x="200" y="416">resolved.</text>
 </g>
 </svg><!--/tall--></div>
-        <figcaption>The API saves a completed delivery before anything posts it to the pharmacy, so a slow or failed post no longer loses the work. A delivery that fails is kept with its error, to be pulled up and resolved. A partner delivery company now sends its deliveries the same way.</figcaption>
         </figure>
         <figure id="fig-4">
+        <figcaption><h3>Agents work between my decisions</h3><p>Each workstream&rsquo;s plan marks the decisions that wait for me. Agents carry the work up to the next one, and a review loop freezes after three fix rounds, so several workstreams move at once.</p></figcaption>
         <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 264" role="img" aria-label="Each workstream's plan marks the decisions that wait for me, each with a recommendation. Agents build up to the next one, a review loop freezes after three fix rounds with nothing merged, and I decide from a draft pull request and a report. Several workstreams run this loop at once.">
         <g fill="none" stroke="currentColor" stroke-width="1.5">
         <rect x="8" y="24" width="200" height="72" rx="3"/>
@@ -332,9 +333,9 @@
 <text x="8" y="512" font-size="12">run this loop at once.</text>
 </g>
 </svg><!--/tall--></div>
-        <figcaption>Each workstream&rsquo;s plan marks the decisions that wait for me. Agents carry the work up to the next one, and a review loop freezes after three fix rounds, so several workstreams move at once.</figcaption>
         </figure>
         <figure id="fig-5">
+        <figcaption><h3>Two ratios from session logs</h3><p>Both ratios are read out of session logs, not estimated: one action in eight is a verification step, and 62% of delegated work runs on smaller models.</p></figcaption>
         <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 232" role="img" aria-label="Two measured ratios: roughly one in every eight agent actions is a verification step rather than a change, and about 62 percent of delegated work is routed to smaller, cheaper models.">
         <g font-size="13" fill="currentColor">
         <text x="8" y="24" font-weight="700">Verification share of agent actions</text>
@@ -385,7 +386,6 @@
 <text x="8" y="250" font-size="12">by task</text>
 </g>
 </svg><!--/tall--></div>
-        <figcaption>Both ratios are read out of session logs, not estimated: one action in eight is a verification step, and 62% of delegated work runs on smaller models.</figcaption>
         </figure>
       </section>
 

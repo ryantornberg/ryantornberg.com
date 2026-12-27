@@ -33,6 +33,10 @@ main{counter-reset:f}figure{margin:32px 0}figure:has(figcaption){counter-increme
 .plate{overflow-x:auto}.plate svg{display:block;width:100%;height:auto;max-width:780px;font-family:inherit}.home figure svg{margin-inline:auto}.wide .plate svg{max-width:none}
 .fig-tall{display:none!important}
 figcaption,.ov-cap{margin-top:14px;font-size:var(--size-detail);font-weight:var(--weight-small);color:var(--color-text-muted);max-width:46em}figcaption::before{content:"Figure " counter(f) ". ";font-weight:var(--weight-bold);color:var(--color-strong)}
+/* Home: each drawing, and Contact, opens with a rule and a heading, so a reader who scrolls sees where one ends and the next starts.
+   The words come first and the player last. */
+.home :is(.drawings figure,.contact){margin:72px 0 0;padding-top:16px;border-top:var(--width-outline) solid var(--color-strong)}.home .drawings .under+figure{margin-top:32px}
+.home .drawings figcaption{margin:0 0 24px}.home .drawings figcaption::before{content:none}.home .drawings figcaption h3{margin-bottom:6px}.home .drawings figcaption p::before{content:"Figure " counter(f) ". ";font-weight:var(--weight-bold);color:var(--color-strong)}
 /* A drawing stretches to fit the page. Its lines do not: they keep their width at any size. */
 .plate :is(rect,.way,.at){vector-effect:non-scaling-stroke}
 .plate rect{stroke-width:var(--width-outline)}.plate rect[rx]{rx:var(--corner)}
