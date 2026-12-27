@@ -6,6 +6,13 @@
 // Without this script each figure shows everything, which is also how it starts.
 // Nothing moves until a button is pressed.
 (function () {
+  var ICONS = { Back: "M18 5v14L8 12zM6 5h2v14H6z", Play: "M8 5v14l11-7z", Pause: "M7 5h4v14H7zM13 5h4v14h-4z", Next: "M6 5v14l10-7zM16 5h2v14h-2z" };
+  // Only the path's shape changes, so a press that lands during a step is never lost.
+  function face(button, name) {
+    if (!button.firstChild) button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>';
+    button.querySelector("path").setAttribute("d", ICONS[name]);
+    button.setAttribute("aria-label", name);
+  }
   [].forEach.call(document.querySelectorAll("[data-replay]"), function (box) {
     var controls = box.querySelector(".replay-controls");
     var items = [].slice.call(box.querySelectorAll("[data-n]"));
@@ -34,13 +41,13 @@
         back.hidden = next.hidden = step === null;
       }
       if (play) {
-        play.textContent = timer ? "Pause" : "Play";
+        face(play, timer ? "Pause" : "Play");
         all.hidden = step === null;
       }
       back.disabled = step === null || step <= 1;
       next.disabled = step !== null && step >= last;
       var name = step !== null && names[step - 1] ? ": " + names[step - 1] : "";
-      status.textContent = step === null ? status.getAttribute("data-idle") || "" : "Step " + step + " of " + last + name;
+      status.textContent = step === null ? "" : "Step " + step + " of " + last + name;
     }
     function stop() { clearInterval(timer); timer = 0; }
     if (mode) mode.addEventListener("click", function () { step = step === null ? 1 : null; paint(); });
@@ -56,6 +63,8 @@
     }
     back.addEventListener("click", function () { stop(); if (step > 1) step -= 1; paint(); });
     next.addEventListener("click", function () { stop(); if (step < last) step += 1; paint(); });
+    face(back, "Back");
+    face(next, "Next");
     controls.hidden = false;
     paint();
   });

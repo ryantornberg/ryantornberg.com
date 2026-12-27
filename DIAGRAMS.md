@@ -92,7 +92,7 @@ A chart follows every rule above, plus these:
 - **Nothing moves on its own.** A change follows a button press, a pointer or keyboard focus.
 - **On a stepped drawing the rest recedes and is never hidden.** Parts that are not current take the muted color, so every box stays a readable link and the drawing keeps its height.
 - **Reduced motion is respected.** Fades run only under `prefers-reduced-motion: no-preference`.
-- **A control never looks like part of a drawing.** A drawing's boxes are outlined and empty. A control is a filled pill or plain accent text, in its own row or panel outside the drawing. Nothing has a shadow.
+- **A control never looks like part of a drawing.** A drawing's boxes are outlined and empty. A control is a filled pill, a round icon or plain accent text, in its own row or panel outside the drawing. Nothing has a shadow.
 - **A thick line between rows** leaves one box and enters the next, because steps follow each other.
 - **An arrow between rows meets the row it joins at its middle**, from the gap between boxes, unless it really comes from one box. A step that lights the arrow must not suggest one box feeds another.
 - **A layer that is off hides its lines, never its boxes.** A box with no line left recedes to the muted color. The controls are plain checkboxes above the drawing, and every layer starts on.
@@ -102,6 +102,8 @@ A chart follows every rule above, plus these:
 `play.js` holds the runs of the home page's drawings. It finds a box by its bold words and a line by its `data-e` name, so the wide and the portrait drawing share one run.
 
 - **The workspace overview and the digest's six moments play too**, through `workspace/replay.js`. Their steps are `data-n` numbers in the markup, and `data-step-names` holds what each step says.
+- **The buttons are icons, in this order: Back, Play or Pause, Next.** Each is 44 pixels or more, and its `aria-label` says what a press does now. The names of the runs stay words.
+- **No instructions.** Nothing tells the reader to press Play or choose a box. The line of words shows only during a step, and takes no room before one.
 - **A run starts only when the reader presses Play, picks a run or chooses a box.** Play can be paused, and stops at the last step.
 - **Each step lights the box that acts and the line that led to it**, and says in one or two sentences what happens. The sentence claims nothing the caption or the drawing does not support.
 - **A failure is a run of its own.** The step where it stops turns red, and the sentence says what happens to the work.

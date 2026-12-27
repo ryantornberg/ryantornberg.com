@@ -54,8 +54,10 @@ rect.box:is(.on,[stroke*=accent]):focus-visible{stroke:var(--color-strong)!impor
 .bad .box.on{fill:var(--color-error);stroke:var(--color-error)!important}.bad [data-e].on{stroke:var(--color-error)!important}.bad [data-e].on[marker-end]{marker-end:url(#arwr)}
 @media(prefers-reduced-motion:no-preference){rect.box,.in,[data-e]{transition:opacity .25s,fill .25s}.moving [data-e].on{stroke-dasharray:10 7;animation:go .7s linear infinite}@keyframes go{to{stroke-dashoffset:-17}}}
 .player{margin-top:20px;padding:12px;border-radius:var(--corner);background:var(--color-panel)}.player .tray{margin-bottom:8px}.player .tray button{line-height:1.2}
-.ctl{display:flex;align-items:center;gap:4px}.go{min-width:92px;margin-right:6px}.dots{margin-left:auto;padding-right:8px;color:var(--color-text-muted);font-size:var(--size-small);font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;gap:4px}.dots{margin-left:auto;padding-right:8px;color:var(--color-text-muted);font-size:var(--size-small);font-variant-numeric:tabular-nums}
 .say{margin-top:8px;min-height:2.9em;padding-inline:4px}
+/* The words show only during a step. Until then their line takes no room. It stays in the page, so a screen reader hears it change. */
+.player .say:empty,.overview [data-replay-status]:empty{min-height:0;margin:0;flex-basis:auto}
 .years b{font-size:var(--size-lede);flex:none;min-width:60px;padding-left:4px;font-variant-numeric:tabular-nums}.years input{flex:1;width:auto;height:44px;margin:0;cursor:pointer}.years .say{min-height:1.45em;margin-top:0}
 .pin{stroke:var(--color-strong);stroke-width:2;stroke-dasharray:4 3}
 
@@ -85,34 +87,34 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 
 /* The overview drawing, which links to the sections */
 .overview{margin-top:28px}.overview .plate{margin-top:12px}
-.overview svg a{color:inherit}.overview svg a rect{pointer-events:all}
-.overview svg a:is(:hover,:focus-visible) rect{stroke:var(--color-accent);fill:var(--color-panel)}
-.overview svg a:is(:hover,:focus-visible) text{fill:var(--color-accent)}
+.overview .plate svg a{color:inherit}.overview .plate svg a rect{pointer-events:all}
+.overview .plate svg a:is(:hover,:focus-visible) rect{stroke:var(--color-accent);fill:var(--color-panel)}
+.overview .plate svg a:is(:hover,:focus-visible) text{fill:var(--color-accent)}
 /* Resting on a box, or focusing it, lights the arrow and label of that box's row. */
-.overview svg:has(a[data-row=reads]:is(:hover,:focus-visible)) :is(line,path)[data-edge=reads],
-.overview svg:has(a[data-row=honest]:is(:hover,:focus-visible)) :is(line,path)[data-edge=honest],
-.overview svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) path[data-edge=loop],
-.overview svg:has(a[data-edge=loop]:is(:hover,:focus-visible)) path[data-edge=loop]{stroke:var(--color-accent);stroke-width:2;marker-end:url(#arwb)}
-.overview svg:has(a[data-row=reads]:is(:hover,:focus-visible)) text[data-edge=reads],
-.overview svg:has(a[data-row=honest]:is(:hover,:focus-visible)) text[data-edge=honest],
-.overview svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) a[data-edge=loop] text{fill:var(--color-accent)}
+.overview .plate svg:has(a[data-row=reads]:is(:hover,:focus-visible)) :is(line,path)[data-edge=reads],
+.overview .plate svg:has(a[data-row=honest]:is(:hover,:focus-visible)) :is(line,path)[data-edge=honest],
+.overview .plate svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) path[data-edge=loop],
+.overview .plate svg:has(a[data-edge=loop]:is(:hover,:focus-visible)) path[data-edge=loop]{stroke:var(--color-accent);stroke-width:2;marker-end:url(#arwb)}
+.overview .plate svg:has(a[data-row=reads]:is(:hover,:focus-visible)) text[data-edge=reads],
+.overview .plate svg:has(a[data-row=honest]:is(:hover,:focus-visible)) text[data-edge=honest],
+.overview .plate svg:has(a[href$="#s13"]:is(:hover,:focus-visible)) a[data-edge=loop] text{fill:var(--color-accent)}
 /* Stepping (replay.js): the current step takes the accent and the rest recedes. Nothing is hidden. */
-.overview.is-stepping svg text,.overview.is-stepping svg a text{fill:var(--color-text-muted)}
-.overview.is-stepping svg :is(rect,line,path){stroke:var(--color-text-muted);stroke-width:1.5;marker-end:none}
-.overview.is-stepping svg a.is-current rect{stroke:var(--color-accent);stroke-width:3;fill:var(--color-panel)}
-.overview.is-stepping svg .is-current text,.overview.is-stepping svg text.is-current{fill:var(--color-accent)}
-.overview.is-stepping svg :is(line,path).is-current{stroke:var(--color-accent);stroke-width:2;marker-end:url(#arwb)}
-.overview.is-stepping svg :is(.way,.way.is-current){stroke-width:var(--width-line);marker-end:none}
-.overview.is-stepping svg a:is(:hover,:focus-visible) rect{stroke:var(--color-accent)}
-.overview.is-stepping svg a:is(:hover,:focus-visible) text{fill:var(--color-accent)}
-@media(prefers-reduced-motion:no-preference){.overview svg :is(rect,line,path){transition:stroke .15s,fill .15s}.overview svg text{transition:fill .15s}}
+.overview.is-stepping .plate svg text,.overview.is-stepping .plate svg a text{fill:var(--color-text-muted)}
+.overview.is-stepping .plate svg :is(rect,line,path){stroke:var(--color-text-muted);stroke-width:1.5;marker-end:none}
+.overview.is-stepping .plate svg a.is-current rect{stroke:var(--color-accent);stroke-width:3;fill:var(--color-panel)}
+.overview.is-stepping .plate svg .is-current text,.overview.is-stepping .plate svg text.is-current{fill:var(--color-accent)}
+.overview.is-stepping .plate svg :is(line,path).is-current{stroke:var(--color-accent);stroke-width:2;marker-end:url(#arwb)}
+.overview.is-stepping .plate svg :is(.way,.way.is-current){stroke-width:var(--width-line);marker-end:none}
+.overview.is-stepping .plate svg a:is(:hover,:focus-visible) rect{stroke:var(--color-accent)}
+.overview.is-stepping .plate svg a:is(:hover,:focus-visible) text{fill:var(--color-accent)}
+@media(prefers-reduced-motion:no-preference){.overview .plate svg :is(rect,line,path){transition:stroke .15s,fill .15s}.overview .plate svg text{transition:fill .15s}}
 
 /* Previous and next */
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:72px;border-top:var(--width-outline) solid var(--color-strong)}.pager a{padding:14px 0;font-weight:var(--weight-bold)}.pager a:not(:hover){text-decoration:none}
 .pager span{display:block;color:var(--color-text-muted);font-size:var(--size-small);font-weight:var(--weight-small)}.pager [rel=next]{grid-column:2;text-align:right}
 
 /* Step controls */
-.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:16px}.replay-controls .btn:not(.quiet){margin-right:6px}.replay-controls [data-replay-play]{min-width:92px}
+.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:16px}.replay-controls [data-replay-mode]{margin-right:6px}
 .replay-controls [data-replay-status]{color:var(--color-text-muted);font-size:var(--size-detail);margin-left:4px}.overview [data-replay-status]{flex-basis:100%;margin:4px 0 0;color:var(--color-text);font-size:var(--size-text)}
 
 /* The recorded run */

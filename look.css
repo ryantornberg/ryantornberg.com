@@ -1,4 +1,4 @@
-/* look.css v4
+/* look.css v5
    RT's look, for every web page he makes for himself. The rules are in the README beside the original.
    This block is copied whole into each page or site. Edit only the original; put a page's own rules after the end line.
    Load Overpass, weights 300 to 800, beside it. */
@@ -61,6 +61,8 @@ section{margin-top:56px}section>h2{margin-bottom:16px}
 .btn:is(:hover,.is-hover){filter:brightness(1.12)}.btn:is(.quiet,.soft,.bad):is(:hover,.is-hover){filter:none;background:var(--color-hover);color:var(--color-strong)}.btn:is(:active,.is-active){filter:brightness(.92)}
 .btn:disabled{opacity:.5;cursor:default;filter:none}.btn:is(:focus-visible,.is-focus){border-radius:var(--corner-pill)}
 .btn svg{width:18px;height:18px;margin-top:-3px}
+/* A button that is only an icon: a circle. Its name is in aria-label. */
+.btn.icon{flex:none;width:44px;height:44px;padding:0}.btn.icon svg{width:24px;height:24px;margin:0;fill:currentColor}
 .tray{display:flex;padding:2px;border:var(--width-rule) solid var(--color-text-muted);border-radius:var(--corner-pill);background:var(--color-page)}.tray button{flex:1;min-height:42px;padding:3px 14px 0;border:0;border-radius:var(--corner-pill);background:none;color:inherit;font:inherit;font-size:var(--size-detail);cursor:pointer}
 .tray button:is(:hover,.is-hover){background:var(--color-hover)}.tray [aria-pressed=true],.tray [aria-pressed=true]:is(:hover,.is-hover){background:var(--color-strong);color:var(--color-page);font-weight:var(--weight-bold)}
 
