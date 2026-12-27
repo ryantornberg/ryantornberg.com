@@ -1,6 +1,6 @@
 # ryantornberg.com
 
-Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has five scripts: `theme.js`, the Settings panel, where a reader picks the system, light or dark theme; `play.js`, which plays and steps the home page's drawings and moves its year slider; `workspace/replay.js`, which steps through the recorded-run figure, and plays and steps the workspace overview and the digest's six moments; `workspace/rail.js`, the Sections button on the long pages, which opens the list of sections; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
+Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has five scripts: `theme.js`, the bulb in the menu, which switches between light and dark (until it is pressed, the page follows the device); `play.js`, which plays and steps the home page's drawings and moves its year slider; `workspace/replay.js`, which steps through the recorded-run figure, and plays and steps the workspace overview and the digest's six moments; `workspace/rail.js`, the Sections button on the long pages, which opens the list of sections; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
 
 ## Pages
 

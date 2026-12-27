@@ -107,7 +107,7 @@ const paint = () => {
   const did = ["writing code", y >= 2012 && "leading architecture", y >= 2020 && "managing people"].filter(Boolean);
   const list = did.length > 1 ? did.slice(0, -1).join(", ") + " and " + did.at(-1) : did[0];
   year.textContent = y; say.textContent = `${JOBS[i][1]}: ${list}.`; slide.setAttribute("aria-valuetext", `${y}, ${say.textContent}`);
-  for (const [l, tall] of pins) { const p = 8 + (y - 1999 + .5) * (tall ? 12.4 : 36); for (const [k, v] of Object.entries({ x1: p, x2: p, y1: tall ? 18 : 2, y2: tall ? 206 : 190 })) l.setAttribute(k, v); }
+  for (const [l, tall] of pins) { const p = 8 + (y - 1999 + .5) * (tall ? 12.4 : 36); for (const [k, v] of Object.entries({ x1: p, x2: p, y1: 4, y2: tall ? 132 : 124 })) l.setAttribute(k, v); }
 };
 slide.addEventListener("input", paint); paint();
 }

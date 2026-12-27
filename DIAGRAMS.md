@@ -56,14 +56,14 @@ Explanations belong in the caption, never in the drawing.
 
 ## 7. Legibility and accessibility
 
-- Every figure has a second drawing for a phone, 360 units wide, so its labels are at full size on a 390-pixel screen. The wide drawing gives way at 760 pixels, and the career drawing at 1000, because it is wider. The career drawing runs sideways in both, because down the page its boxes were mostly empty and it filled a phone's first screen. On a phone narrower than 390, labels shrink with the drawing, to about 10 pixels at 320.
+- Every figure has a second drawing for a phone, 360 units wide, so its labels are at full size on a 390-pixel screen. The wide drawing gives way at 760 pixels, and the career drawing at 1000, because it is wider. The career drawing runs sideways in both, so it fits on a phone's first screen. On a phone narrower than 390, labels shrink with the drawing, to about 10 pixels at 320.
 - `role="img"` plus `aria-label` on every `<svg>`, carrying the **same claim as the caption** in one sentence. A screen reader user gets the claim, not a list of shapes.
 - Contrast meets WCAG AA in both themes; the accent is checked on both grounds.
 - No `<script>`, `<style>`, or `<foreignObject>` inside a figure. A diagram is complete with no script; a script may only play, step through or highlight what is already drawn.
 
 ## 8. Figure numbering and captions
 
-Figures are numbered automatically by CSS (`counter(figure)`), so inserting one never renumbers anything by hand. Numbers start at 1 on each page, so refer to a figure on another page by its subject and a link, never by its number. The caption:
+The home page's career drawing has no caption and no number: its labels say it all. Every other figure has both. Figures are numbered automatically by CSS (`counter(f)`), so inserting one never renumbers anything by hand. Numbers start at 1 on each page, so refer to a figure on another page by its subject and a link, never by its number. The caption:
 
 - states the claim, e.g. "Two of the three sources maintain themselves; the third has no home unless someone gives it one";
 - never says "Diagram showing…" or repeats the heading;
