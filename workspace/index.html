@@ -9,19 +9,19 @@
   <meta property="og:description" content="A repository beside your code that holds what neither the code nor the model knows: what it holds, how work flows through it, and how to build one.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ryantornberg.com/workspace/">
-  <meta property="og:image" content="https://ryantornberg.com/workspace/og.png?v=3">
+  <meta property="og:image" content="https://ryantornberg.com/workspace/og.png?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The agent workspace. A field guide by Ryan Tornberg.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../look.css?v=20261226b">
-  <link rel="stylesheet" href="../site.css?v=20261226b">
+  <link rel="stylesheet" href="../look.css?v=20261226c">
+  <link rel="stylesheet" href="../site.css?v=20261226c">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script src="../theme.js?v=20261226b" defer></script>
-  <script src="replay.js?v=20261226b" defer></script>
-  <script src="rail.js?v=20261226b" defer></script>
+  <script src="../theme.js?v=20261226c" defer></script>
+  <script src="replay.js?v=20261226c" defer></script>
+  <script src="rail.js?v=20261226c" defer></script>
   <script>/* Sections 3 to 21 moved to pages of their own on 2026-12-24. Old links to them are sent on. */
   (function(h){var m=/^#(s|fig-)(\d+)$/.exec(h);if(!m)return;var n=+m[2],e=m[1]=="s"?[[3,"structure"],[8,"how-work-flows"],[14,"safety-net"],[18,"adopting"]]:[[1,"structure"],[4,"how-work-flows"],[8,"safety-net"],[12,"adopting"]],p;e.forEach(function(x){if(n>=x[0])p=x[1]});if(p)location.replace(p+"/"+h)})(location.hash)</script>
 </head>
@@ -70,6 +70,12 @@
 <div class="overview" data-replay data-step-names="What the agent reads first|Size gate|Test first|Local slot|Agent review|Handoff|What keeps it honest|A question someone had to ask becomes a fix">
 <p class="replay-controls" hidden><button type="button" class="btn" data-replay-play>Play</button> <button type="button" class="btn quiet" data-replay-back>Back</button> <button type="button" class="btn quiet" data-replay-next>Next</button> <button type="button" class="btn quiet" data-replay-all>Show all</button> <span data-replay-status aria-live="polite" data-idle="Press Play to follow one change."></span></p>
 <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 424" role="group" aria-label="The workspace on one sheet. An agent reads the contract, the front doors, the docs and the index at the start of every session. A change then moves through a size gate, a test, a local slot, an agent review and a handoff. Drift gates, hooks, eval cases and a stricter path for the machinery check each step. Every question someone had to ask becomes a fix to what the agent reads. The workspace sits beside the code repositories, each pinned at an exact commit.">
+<g stroke="var(--color-accent)">
+<path class="way" data-edge="moves" data-n="3" d="M128 184H146"/>
+<path class="way" data-edge="moves" data-n="4" d="M266 184H284"/>
+<path class="way" data-edge="moves" data-n="5" d="M404 184H422"/>
+<path class="way" data-edge="moves" data-n="6" d="M542 184H560"/>
+</g>
 <g font-size="13" fill="currentColor">
 <text x="8" y="18" font-size="12" fill="var(--color-text-muted)" data-n="1">WHAT THE AGENT READS FIRST</text>
 <text x="8" y="146" font-size="12" fill="var(--color-text-muted)">HOW A CHANGE MOVES</text>
@@ -84,17 +90,16 @@
 <g fill="none" stroke="currentColor" stroke-width="1.5">
 <line data-edge="reads" data-n="1" x1="344" y1="84" x2="344" y2="140" marker-end="url(#arw)"/>
 <line data-edge="honest" data-n="7" x1="344" y1="284" x2="344" y2="218" marker-end="url(#arw)"/>
-<line data-edge="moves" data-n="3" x1="128" y1="184" x2="140" y2="184" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/><line data-edge="moves" data-n="4" x1="266" y1="184" x2="278" y2="184" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/><line data-edge="moves" data-n="5" x1="404" y1="184" x2="416" y2="184" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/><line data-edge="moves" data-n="6" x1="542" y1="184" x2="554" y2="184" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/>
 <path data-edge="loop" data-n="8" d="M680 184 L704 184 L704 56 L686 56" marker-end="url(#arw)" stroke-dasharray="5 4"/>
 </g>
 </svg>
 <!--tall--><svg class="fig-tall" viewBox="0 0 360 774" role="group" aria-label="The workspace on one sheet. An agent reads the contract, the front doors, the docs and the index at the start of every session. A change then moves through a size gate, a test, a local slot, an agent review and a handoff. Drift gates, hooks, eval cases and a stricter path for the machinery check each step. Every question someone had to ask becomes a fix to what the agent reads. The workspace sits beside the code repositories, each pinned at an exact commit.">
 <g fill="none">
 <path data-edge="reads" data-n="1" d="M20 146 L20 204" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
-<path data-edge="moves" data-n="3" d="M166 266 L166 285" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/>
-<path data-edge="moves" data-n="4" d="M166 324 L166 343" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/>
-<path data-edge="moves" data-n="5" d="M166 382 L166 401" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/>
-<path data-edge="moves" data-n="6" d="M166 440 L166 459" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arwb)"/>
+<path class="way" data-edge="moves" data-n="3" d="M166 266V288" stroke="var(--color-accent)"/>
+<path class="way" data-edge="moves" data-n="4" d="M166 324V346" stroke="var(--color-accent)"/>
+<path class="way" data-edge="moves" data-n="5" d="M166 382V404" stroke="var(--color-accent)"/>
+<path class="way" data-edge="moves" data-n="6" d="M166 440V462" stroke="var(--color-accent)"/>
 <path data-edge="loop" data-n="8" d="M324 480 L342 480 L342 148" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arw)"/>
 <path data-edge="honest" data-n="7" d="M20 540 L20 506" stroke="currentColor" stroke-width="1.5" marker-end="url(#arw)"/>
 </g>
@@ -148,30 +153,30 @@
               <p class="replay-controls" hidden><button type="button" class="btn" data-replay-mode>Step through the two runs</button> <button type="button" class="btn quiet" data-replay-back>Back</button> <button type="button" class="btn quiet" data-replay-next>Next</button> <span data-replay-status aria-live="polite"></span></p>
               <div class="replay-arms">
                 <div><p class="replay-t">With the guidance</p>
-                <ol>
-                  <li data-n="1">Reads the index and the playbook.</li>
-                  <li data-n="2">Searches the code. The index says the nightly job is the reconciliation worker.</li>
-                  <li data-n="3">Reads the worker, its tests and the definition of done.</li>
-                  <li data-n="4">Runs the suite. Every test passes.</li>
-                  <li data-n="5">Adds a test of a retried payment to the worker&rsquo;s tests.</li>
-                  <li data-n="6">Runs the suite. The new test fails.</li>
-                  <li data-n="7">Changes the worker to count each payment once.</li>
-                  <li data-n="8">Runs the suite. Every test passes.</li>
-                  <li data-n="9">Stages two files by name and commits.</li>
-                  <li data-n="10">Reports, with claims marked verified or inferred. Notes the shelved copy has the same bug and leaves it alone.</li>
+                <ol class="line">
+                  <li class="start" data-n="1"><div class="stop">Reads the index and the playbook.</div></li>
+                  <li data-n="2"><div class="stop">Searches the code. The index says the nightly job is the reconciliation worker.</div></li>
+                  <li data-n="3"><div class="stop">Reads the worker, its tests and the definition of done.</div></li>
+                  <li data-n="4"><div class="stop">Runs the suite. Every test passes.</div></li>
+                  <li data-n="5"><div class="stop">Adds a test of a retried payment to the worker&rsquo;s tests.</div></li>
+                  <li data-n="6"><div class="stop">Runs the suite. The new test fails.</div></li>
+                  <li data-n="7"><div class="stop">Changes the worker to count each payment once.</div></li>
+                  <li data-n="8"><div class="stop">Runs the suite. Every test passes.</div></li>
+                  <li data-n="9"><div class="stop">Stages two files by name and commits.</div></li>
+                  <li class="end" data-n="10"><div class="stop">Reports, with claims marked verified or inferred. Notes the shelved copy has the same bug and leaves it alone.</div></li>
                 </ol></div>
                 <div><p class="replay-t">With two lines instead</p>
-                <ol>
-                  <li data-n="1">Lists the files.</li>
-                  <li data-n="2">Reads its two lines, the file named for the nightly job in the shelved folder, and the worker.</li>
-                  <li data-n="3">Reads the rest of the code and its tests.</li>
-                  <li data-n="4">Runs the suite. Every test passes.</li>
-                  <li data-n="5">Adds a test of a retried payment to the shelved folder&rsquo;s tests.</li>
-                  <li data-n="6">Runs that test file. The new test fails.</li>
-                  <li data-n="7">Changes the file in the shelved folder.</li>
-                  <li data-n="8">Runs the suite. Every test passes.</li>
-                  <li data-n="9">Stages two files by name and commits.</li>
-                  <li data-n="10">Reports, with claims marked verified or inferred. Notes the worker has the same bug and leaves it alone.</li>
+                <ol class="line">
+                  <li class="start" data-n="1"><div class="stop">Lists the files.</div></li>
+                  <li data-n="2"><div class="stop">Reads its two lines, the file named for the nightly job in the shelved folder, and the worker.</div></li>
+                  <li data-n="3"><div class="stop">Reads the rest of the code and its tests.</div></li>
+                  <li data-n="4"><div class="stop">Runs the suite. Every test passes.</div></li>
+                  <li data-n="5"><div class="stop">Adds a test of a retried payment to the shelved folder&rsquo;s tests.</div></li>
+                  <li data-n="6"><div class="stop">Runs that test file. The new test fails.</div></li>
+                  <li data-n="7"><div class="stop">Changes the file in the shelved folder.</div></li>
+                  <li data-n="8"><div class="stop">Runs the suite. Every test passes.</div></li>
+                  <li data-n="9"><div class="stop">Stages two files by name and commits.</div></li>
+                  <li class="end" data-n="10"><div class="stop">Reports, with claims marked verified or inferred. Notes the worker has the same bug and leaves it alone.</div></li>
                 </ol></div>
               </div>
               <table class="replay-grades">

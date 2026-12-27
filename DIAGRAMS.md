@@ -6,6 +6,8 @@ The rules every figure on this site follows. The goal is that a set of drawings 
 
 A diagram is justified when it shows a **mechanism** a reader would otherwise assemble from prose: where data flows, which parts talk, what changes between two options, what state something moves through. If a sentence says it faster, write the sentence.
 
+Two kinds of drawing carry a mechanism. **Boxes joined by one thick line** are steps that follow each other. **Boxes and arrows** show how parts connect. Pick by what the content does, not by how it looks.
+
 Never draw: a list with boxes around it, a timeline of a project, an org chart of concepts, or a picture that restates the heading above it. A forecast chart is not a project timeline: it plots a measurement, and section 10 covers it.
 
 One figure carries **one claim**, and the caption states that claim.
@@ -20,7 +22,9 @@ Density ceiling: about seven boxes. Past that, split the figure or raise the lev
 
 - **Grid:** all coordinates land on multiples of 4; prefer 8. Shared baselines and equal gaps are most of what makes a drawing look deliberate.
 - **viewBox:** width 720 or 780; height to fit content. Never a preset aspect ratio.
-- **Boxes:** height 56 (two text lines) or 72 (three); `rx="3"` in the markup, drawn at 8 by `site.css`; stroke 1.5.
+- **Boxes:** height 56 (two text lines) or 72 (three). The markup says `rx="3"` and a stroke of 1.5; `site.css` draws every box with the look's corner and an outline of 2 pixels.
+- **Thick lines:** `class="way"` inside a group that names the color, before the boxes in the markup so the boxes sit on top. It runs from one box edge to the next, is 4 pixels wide and has no arrowhead. A stop on a line is a `circle` with `class="at"`.
+- **Line widths hold when a drawing stretches.** Boxes, thick lines and stops keep their width in pixels at any size.
 - **Gaps:** 40 or more between a box edge and the next element. Text starts 16 inside its box.
 - **Lines:** orthogonal or a single clean diagonal. No curves except a rounded feedback path.
 
@@ -28,26 +32,27 @@ Density ceiling: about seven boxes. Past that, split the figure or raise the lev
 
 | Role | Size | Weight |
 |---|---|---|
-| Box title | 13 | 600 |
+| Box title | 13 | 700 |
 | Box body | 13 | 400 |
 | Arrow or annotation label | 12 | 400 |
 
-Font is the page's system font. It differs between machines, so leave room at the right of a label. Text never goes below 12 in the viewBox, and a label must fit inside its box: roughly `(box width - 32) / 6.5` characters per line at size 13.
+The font is Overpass, in reading weight or 700 and nothing between. Leave at least 5 units at the right of a label. Text never goes below 12 in the viewBox, and a label must fit inside its box: roughly `(box width - 32) / 6.5` characters per line at size 13.
 
 Explanations belong in the caption, never in the drawing.
 
 ## 5. Color
 
-- Everything is `currentColor`, so figures theme themselves in light and dark.
-- **One accent** (`var(--link)`), and it always means the same thing: *the element the surrounding text is arguing about*. Used on at most one box and its connected path per figure.
-- Fills: none, except a 15% accent tint to show proportion. No other fills.
+- Every color is a name from `look.css`, so figures theme themselves in light and dark. A name that is not defined draws nothing, and the site checks fail on it.
+- **One accent** (`var(--color-accent)`), and on a box or an arrow it always means the same thing: *the element the surrounding text is arguing about*. Used on at most one box and its connected path per figure. A row of steps on a thick line may share it, as in the workspace overview.
+- **A thick line is in the accent**, except on the home page's career drawing, where the three lines are blue, green and purple (`--color-line-1`, `-3` and `-4`). Red stays off them, because it means an error.
+- Fills: none, except a 15% accent tint to show proportion, and the page color on a box that a thick line runs under. No other fills.
 - Color never carries meaning alone — the accented element is also labeled.
 
 ## 6. Arrows
 
 - Every arrow is labeled, or its meaning is unmistakable from the boxes it joins. An unlabeled arrow means "related somehow", which is not information.
 - **Solid** = flow, the normal path. **Dashed** = a constraint, a feedback path, or something that happens only on failure.
-- One `<marker>` per page, referenced by id; arrowheads are never images.
+- Arrowheads are markers in the page's first `<svg>`, referenced by id: `#arw` is plain, `#arwb` blue and `#arwr` red. They are never images.
 
 ## 7. Legibility and accessibility
 
@@ -85,9 +90,10 @@ A chart follows every rule above, plus these:
 ## 11. Stepping and highlighting
 
 - **Nothing moves on its own.** A change follows a button press, a pointer or keyboard focus.
-- **On the overview sheet the rest recedes and is never hidden.** Parts that are not current take the muted color, so every box stays a readable link and the drawing keeps its height.
+- **On a stepped drawing the rest recedes and is never hidden.** Parts that are not current take the muted color, so every box stays a readable link and the drawing keeps its height.
 - **Reduced motion is respected.** Fades run only under `prefers-reduced-motion: no-preference`.
-- **A control never looks like part of a drawing.** A drawing's boxes are outlined and empty. A control is a filled pill or plain accent text, in its own row or panel outside the drawing, and a floating button is a pill with a shadow.
+- **A control never looks like part of a drawing.** A drawing's boxes are outlined and empty. A control is a filled pill or plain accent text, in its own row or panel outside the drawing. Nothing has a shadow.
+- **A thick line between rows** leaves one box and enters the next, because steps follow each other.
 - **An arrow between rows meets the row it joins at its middle**, from the gap between boxes, unless it really comes from one box. A step that lights the arrow must not suggest one box feeds another.
 - **A layer that is off hides its lines, never its boxes.** A box with no line left recedes to the muted color. The controls are plain checkboxes above the drawing, and every layer starts on.
 

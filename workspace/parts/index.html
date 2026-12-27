@@ -9,15 +9,15 @@
   <meta property="og:description" content="52 parts, listed by the moment each one acts and the one mistake it is there to stop.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ryantornberg.com/workspace/parts/">
-  <meta property="og:image" content="https://ryantornberg.com/workspace/og.png?v=3">
+  <meta property="og:image" content="https://ryantornberg.com/workspace/og.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="../../overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../look.css?v=20261226b">
-  <link rel="stylesheet" href="../../site.css?v=20261226b">
+  <link rel="stylesheet" href="../../look.css?v=20261226c">
+  <link rel="stylesheet" href="../../site.css?v=20261226c">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script src="../../theme.js?v=20261226b" defer></script>
-  <script src="../rail.js?v=20261226b" defer></script>
+  <script src="../../theme.js?v=20261226c" defer></script>
+  <script src="../rail.js?v=20261226c" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -55,12 +55,12 @@
       <p class="lede">The public workspace runs 52 small parts. Each one is there to stop one mistake an agent can make. This page lists them by the moment they act.</p></div>
 <div class="overview">
 <div class="plate has-tall"><svg class="fig-wide" viewBox="0 0 720 232" role="group" aria-label="Six moments in an agent session: it starts, edits a file, runs a command, tries to finish, commits and pushes. Hooks act at the first four. 26 of the 52 parts are checks that wait for the commit.">
-<g fill="none" stroke="currentColor" stroke-width="1.5">
-<line x1="208" y1="44" x2="254" y2="44" marker-end="url(#arw)"/>
-<line x1="460" y1="44" x2="506" y2="44" marker-end="url(#arw)"/>
-<path d="M612 80 L612 116 L108 116 L108 146" marker-end="url(#arw)"/>
-<line x1="208" y1="188" x2="254" y2="188" marker-end="url(#arw)"/>
-<line x1="460" y1="188" x2="506" y2="188" marker-end="url(#arw)"/>
+<g stroke="var(--color-accent)">
+<path class="way" d="M208 44H260"/>
+<path class="way" d="M460 44H512"/>
+<path class="way" d="M612 80V116H108V152"/>
+<path class="way" d="M208 188H260"/>
+<path class="way" d="M460 188H512"/>
 </g>
 <g font-size="13" fill="currentColor">
 <a href="#m1"><rect x="8" y="8" width="200" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="24" y="32" font-weight="700">A session starts</text><text x="24" y="52">It is told what changed.</text><text x="24" y="70" font-size="12" fill="var(--color-text-muted)">5 hooks</text></a>
@@ -72,12 +72,12 @@
 </g>
 </svg>
 <!--tall--><svg class="fig-tall" viewBox="0 0 360 648" role="group" aria-label="Six moments in an agent session: it starts, edits a file, runs a command, tries to finish, commits and pushes. Hooks act at the first four. 26 of the 52 parts are checks that wait for the commit.">
-<g fill="none" stroke="currentColor" stroke-width="1.5">
-<line x1="180" y1="80" x2="180" y2="114" marker-end="url(#arw)"/>
-<line x1="180" y1="192" x2="180" y2="226" marker-end="url(#arw)"/>
-<line x1="180" y1="304" x2="180" y2="338" marker-end="url(#arw)"/>
-<line x1="180" y1="416" x2="180" y2="450" marker-end="url(#arw)"/>
-<line x1="180" y1="528" x2="180" y2="562" marker-end="url(#arw)"/>
+<g stroke="var(--color-accent)">
+<path class="way" d="M180 80V120"/>
+<path class="way" d="M180 192V232"/>
+<path class="way" d="M180 304V344"/>
+<path class="way" d="M180 416V456"/>
+<path class="way" d="M180 528V568"/>
 </g>
 <g font-size="13" fill="currentColor">
 <a href="#m1"><rect x="8" y="8" width="344" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="24" y="32" font-weight="700">A session starts</text><text x="24" y="52">It is told what changed.</text><text x="24" y="70" font-size="12" fill="var(--color-text-muted)">5 hooks</text></a>
@@ -102,8 +102,8 @@
     </div>
     <div class="part">
       <div class="band"><div><h2>The parts, by moment</h2></div></div>
-      <div class="flow">
-        <section class="sec" id="m1" aria-labelledby="m1-t">
+      <ol class="flow line">
+        <li class="start"><section class="sec stop" id="m1" aria-labelledby="m1-t">
           <h3 id="m1-t"><span class="n">1</span> A session starts</h3>
           <p class="deck">The agent remembers nothing from yesterday. These parts tell it what it would otherwise miss.</p>
           <table class="stack">
@@ -116,9 +116,9 @@
               <tr><td data-label="The mistake">Yesterday&rsquo;s session stopped halfway, and today&rsquo;s starts from nothing.</td><td data-label="What the workspace does">It is shown the note the last session left.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/handoff_loader.py"><code>handoff_loader</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-        <section class="sec" id="m2" aria-labelledby="m2-t">
+        <li><section class="sec stop" id="m2" aria-labelledby="m2-t">
           <h3 id="m2-t"><span class="n">2</span> It edits a file</h3>
           <p class="deck">An edit is the cheapest moment to stop a mistake: nothing is committed yet.</p>
           <table class="stack">
@@ -133,9 +133,9 @@
               <tr><td data-label="The mistake">An agent edits the review records, so a review that never ran reads as done.</td><td data-label="What the workspace does">Only the review commands write those records. An edit to them is refused.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/review_records.py"><code>review_records</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-        <section class="sec" id="m3" aria-labelledby="m3-t">
+        <li><section class="sec stop" id="m3" aria-labelledby="m3-t">
           <h3 id="m3-t"><span class="n">3</span> It runs a command</h3>
           <p class="deck">Some commands cannot be taken back. These parts read a command before it runs.</p>
           <table class="stack">
@@ -154,9 +154,9 @@
               <tr><td data-label="The mistake">An agent opens or merges a change to the machinery that no review has read.</td><td data-label="What the workspace does">It opens only as a draft with a review on record, and merges only through the workspace&rsquo;s own command.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/review_gate.py"><code>review_gate</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-        <section class="sec" id="m4" aria-labelledby="m4-t">
+        <li><section class="sec stop" id="m4" aria-labelledby="m4-t">
           <h3 id="m4-t"><span class="n">4</span> It tries to finish</h3>
           <p class="deck">The part people notice first.</p>
           <table class="stack">
@@ -165,9 +165,9 @@
               <tr><td data-label="The mistake">The agent says it is done while the checks it broke still fail.</td><td data-label="What the workspace does">Its first attempt to stop is refused, with the failure. If it stops again, the failure goes in its report.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/stop_gate.py"><code>stop_gate</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-        <section class="sec" id="m5" aria-labelledby="m5-t">
+        <li><section class="sec stop" id="m5" aria-labelledby="m5-t">
           <h3 id="m5-t"><span class="n">5</span> It commits</h3>
           <p class="deck">Most parts wait here. A commit is where a wrong page or a leaked secret would become permanent.</p>
           <table class="stack">
@@ -201,9 +201,9 @@
               <tr><td data-label="The mistake">The page shows one brief for a reviewer, and the reviewer is sent another.</td><td data-label="What the workspace does">The page must print each brief word for word as it is sent.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/dispatch_templates.py"><code>dispatch_templates</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-        <section class="sec" id="m6" aria-labelledby="m6-t">
+        <li class="end"><section class="sec stop" id="m6" aria-labelledby="m6-t">
           <h3 id="m6-t"><span class="n">6</span> It pushes</h3>
           <p class="deck">The last gate before other people and other sessions see the work.</p>
           <table class="stack">
@@ -213,9 +213,9 @@
               <tr><td data-label="The mistake">An edit to the guidance contradicts another page, and nobody reads it first.</td><td data-label="What the workspace does">Each change to a guidance page names the review that read it.</td><td data-label="Part"><a href="https://github.com/ryantornberg/agent-ready-workspace/blob/main/parts/review_trailer.py"><code>review_trailer</code></a></td></tr>
             </tbody>
           </table>
-        </section>
+        </section></li>
 
-      </div>
+      </ol>
     </div>
 
     <div>

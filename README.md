@@ -1,6 +1,6 @@
 # ryantornberg.com
 
-Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has five scripts: `theme.js`, the light and dark theme toggle; `play.js`, which plays and steps the home page's drawings and moves its year slider; `workspace/replay.js`, which steps through the recorded-run figure, and plays and steps the workspace overview and the digest's six moments; `workspace/rail.js`, which builds the Sections menu and the list of sections under the site menu on the long pages; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
+Source for Ryan Tornberg's personal site: static HTML and CSS with no build step. It has five scripts: `theme.js`, the Settings panel, where a reader picks the system, light or dark theme; `play.js`, which plays and steps the home page's drawings and moves its year slider; `workspace/replay.js`, which steps through the recorded-run figure, and plays and steps the workspace overview and the digest's six moments; `workspace/rail.js`, the Sections button on the long pages, which opens the list of sections; and `digest/layers.js`, which turns the layers of the digest page's map on and off. Each page works with none of them.
 
 ## Pages
 
@@ -11,7 +11,7 @@ Source for Ryan Tornberg's personal site: static HTML and CSS with no build step
 - `digest/index.html`: how the morning digest is built.
 - `privacy/index.html`: the privacy page for the digest's Google sign-in.
 
-Every page uses one stylesheet, `site.css`, and `theme.js`. The menu, the header and the guide's list are written into each page, between `<!--shell-->` marks, by a private script that copies them from `workspace/index.html`. Change them there only. Type is the reader's system font. The menu icons are from Carbon (`@carbon/icons`, Apache-2.0). Each page loads its stylesheet and scripts with a `?v=` date on the address. Change that value in every page that loads it whenever one of those files changes, so a browser never pairs a new page with an old stylesheet or script. Figures follow `DIAGRAMS.md`.
+Every page loads `look.css`, then `site.css`, and `theme.js`. `look.css` holds the colors, sizes and shared parts. It is a copy of the stylesheet my own pages share, so it is never edited here. `site.css` holds this site's own rules and uses only the names `look.css` defines. The menu, the header and the guide's list are written into each page, between `<!--shell-->` marks, by a private script that copies them from `workspace/index.html`. Change them there only. The typeface is Overpass, served from this repository (`overpass.woff2`, SIL Open Font License, in `overpass-OFL.txt`). The contact icons are from Carbon (`@carbon/icons`, Apache-2.0). Each page loads its stylesheet and scripts with a `?v=` date on the address. Change that value in every page that loads it whenever one of those files changes, so a browser never pairs a new page with an old stylesheet or script. Figures follow `DIAGRAMS.md`.
 
 ## Preview locally
 
