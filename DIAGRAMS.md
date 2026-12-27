@@ -44,7 +44,7 @@ Explanations belong in the caption, never in the drawing.
 
 - Every color is a name from `look.css`, so figures theme themselves in light and dark. A name that is not defined draws nothing, and the site checks fail on it.
 - **One accent** (`var(--color-accent)`), and on a box or an arrow it always means the same thing: *the element the surrounding text is arguing about*. Used on at most one box and its connected path per figure. A row of steps on a thick line may share it, as in the workspace overview.
-- **A thick line is in the accent**, except on the home page's career drawing, where the three lines are blue, green and purple (`--color-line-1`, `-3` and `-4`). Red stays off them, because it means an error.
+- **A thick line is in the accent.** Where two routes meet at one box, the route the text argues for takes the accent and the other is plain, so the two do not read as one. The other exception is the home page's career drawing, where the three lines are blue, green and purple (`--color-line-1`, `-3` and `-4`). Red stays off them, because it means an error.
 - Fills: none, except a 15% accent tint to show proportion, and the page color on a box that a thick line runs under. No other fills.
 - Color never carries meaning alone — the accented element is also labeled.
 
@@ -56,7 +56,7 @@ Explanations belong in the caption, never in the drawing.
 
 ## 7. Legibility and accessibility
 
-- Figures sit in a horizontally scrollable wrapper so labels never shrink below about 11 rendered pixels on a phone. A diagram that scrolls is better than one that is unreadable.
+- Every figure has a second drawing for a phone, 360 units wide, so its labels are at full size on a 390-pixel screen. The wide drawing gives way at 760 pixels, and the career drawing at 1000, because it is wider. On a phone narrower than 390, labels shrink with the drawing, to about 10 pixels at 320.
 - `role="img"` plus `aria-label` on every `<svg>`, carrying the **same claim as the caption** in one sentence. A screen reader user gets the claim, not a list of shapes.
 - Contrast meets WCAG AA in both themes; the accent is checked on both grounds.
 - No `<script>`, `<style>`, or `<foreignObject>` inside a figure. A diagram is complete with no script; a script may only play, step through or highlight what is already drawn.

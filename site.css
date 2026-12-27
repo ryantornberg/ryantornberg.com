@@ -1,5 +1,5 @@
 /* ryantornberg.com: the site's own rules. The look, its colors, sizes and parts, is look.css, which every page loads first.
-   look.css is a copy and is never edited here. Every value below is one of its names. */
+   look.css is a copy and is never edited here. Every color, text size and weight below is one of its names. */
 @font-face{font-family:Overpass;font-style:normal;font-weight:300 800;font-display:swap;src:url(overpass.woff2) format("woff2")}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 .page{padding-block:32px 72px}
@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 
 /* Home */
 .under{color:var(--color-text-muted);font-weight:var(--weight-small);font-size:var(--size-detail);margin:-6px 0 24px}
-.ic{width:20px;height:20px;flex:none}.contact dt{flex:1;display:flex;align-items:center;gap:16px}.contact dt .ic{color:var(--color-accent)}.contact dd{text-align:right;overflow-wrap:anywhere}
+.ic{width:20px;height:20px;flex:none}.contact .rows>*{flex-wrap:wrap}.contact dt{flex:1 0 auto;display:flex;align-items:center;gap:16px}.contact dt .ic{color:var(--color-accent)}.contact dd{text-align:right;overflow-wrap:anywhere}
 
 /* Drawings. DIAGRAMS.md has the rules. */
 main{counter-reset:f}figure{counter-increment:f;margin:32px 0}figure+figure{margin-top:56px}
@@ -29,7 +29,7 @@ main{counter-reset:f}figure{counter-increment:f;margin:32px 0}figure+figure{marg
 figcaption,.ov-cap{margin-top:14px;font-size:var(--size-detail);font-weight:var(--weight-small);color:var(--color-text-muted);max-width:46em}figcaption::before{content:"Figure " counter(f) ". ";font-weight:var(--weight-bold);color:var(--color-strong)}
 /* A drawing stretches to fit the page. Its lines do not: they keep their width at any size. */
 .plate :is(rect,.way,.at){vector-effect:non-scaling-stroke}
-.plate rect{rx:var(--corner);stroke-width:var(--width-outline)}
+.plate rect{stroke-width:var(--width-outline)}.plate rect[rx]{rx:var(--corner)}
 /* Overpass sits low in its line; this centers the words in a box. */
 .plate text:not([transform]){transform:translateY(-2px)}
 .plate .at{fill:var(--color-page);stroke:var(--color-strong);stroke-width:2.5}.plate .way{fill:none;stroke-width:var(--width-line);stroke-linejoin:round}
@@ -37,12 +37,14 @@ figcaption,.ov-cap{margin-top:14px;font-size:var(--size-detail);font-weight:var(
 /* A color that a drawing names in an attribute is repeated as a rule: a browser can lose the attribute's value when a
    hover ends, and leave the text black. */
 :where(svg text[fill="var(--color-text-muted)"]){fill:var(--color-text-muted)}:where(svg text[fill="var(--color-accent)"]){fill:var(--color-accent)}:where(svg [stroke="var(--color-accent)"]){stroke:var(--color-accent)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) figure .logo-eph{filter:brightness(0) invert(.9)}}:root[data-theme=dark] figure .logo-eph{filter:brightness(0) invert(.9)}
+/* A dark logo turns light on a dark screen. Safari ignores filter functions on an image in a drawing, so the filter is in the page. */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) figure .logo-eph{filter:url(#light)}}@media screen{:root[data-theme=dark] figure .logo-eph{filter:url(#light)}}
 
 /* Drawings you can play (play.js) */
 rect.box{fill:var(--color-page);cursor:pointer;pointer-events:all}rect.box:hover{fill:var(--color-panel)}svg .in{pointer-events:none}
-rect.box:focus{outline:none}rect.box:focus-visible{stroke:var(--color-accent)!important;stroke-width:3}
-.live .box:not(.on):not(.seen),.live [data-e]:not(.on){opacity:.35}.live .in:not(.on):not(.seen){opacity:.5}
+rect.box:focus{outline:none}rect.box:focus-visible{stroke:var(--color-accent)!important;stroke-width:4}
+rect.box:is(.on,[stroke*=accent]):focus-visible{stroke:var(--color-strong)!important}
+.live .box:not(.on):not(.seen){stroke:var(--color-text-muted)!important}.live .in:not(.on):not(.seen){fill:var(--color-text-muted)}.live [data-e]:not(.on){opacity:.6}
 .live .box.on{fill:var(--color-accent);stroke:var(--color-accent)!important}.live .in.on{fill:var(--color-on-accent)}
 .live [data-e].on{stroke:var(--color-accent)!important;stroke-width:2.5}.live [data-e].on[marker-end]{marker-end:url(#arwb)}
 .bad .box.on{fill:var(--color-error);stroke:var(--color-error)!important}.bad [data-e].on{stroke:var(--color-error)!important}.bad [data-e].on[marker-end]{marker-end:url(#arwr)}
@@ -50,7 +52,7 @@ rect.box:focus{outline:none}rect.box:focus-visible{stroke:var(--color-accent)!im
 .player{margin-top:20px;padding:12px;border-radius:var(--corner);background:var(--color-panel)}.player .tray{margin-bottom:8px}.player .tray button{line-height:1.2}
 .ctl{display:flex;align-items:center;gap:4px}.go{min-width:92px;margin-right:6px}.dots{margin-left:auto;padding-right:8px;color:var(--color-text-muted);font-size:var(--size-small);font-variant-numeric:tabular-nums}
 .say{margin-top:8px;min-height:2.9em;padding-inline:4px}
-.years b{font-size:var(--size-lede);width:60px;padding-left:4px;font-variant-numeric:tabular-nums}.years input{flex:1;width:auto;height:44px;margin:0;cursor:pointer}.years .say{min-height:1.45em;margin-top:0}
+.years b{font-size:var(--size-lede);flex:none;min-width:60px;padding-left:4px;font-variant-numeric:tabular-nums}.years input{flex:1;width:auto;height:44px;margin:0;cursor:pointer}.years .say{min-height:1.45em;margin-top:0}
 .pin{stroke:var(--color-strong);stroke-width:2;stroke-dasharray:4 3}
 
 /* Long pages: the workspace guide, the parts, the digest, privacy */
@@ -62,7 +64,7 @@ rect.box:focus{outline:none}rect.box:focus-visible{stroke:var(--color-accent)!im
 .sec>:is(table,.note,.line,.checks,.glossary,.bars){margin:24px 0 28px}.sec>.note{max-width:760px}.sec>p.note{max-width:44em}
 .sec ol.line{max-width:46em}.sec .line>li:last-child{padding-bottom:0}
 /* Moments that follow each other: the sections are stops down one line. */
-.flow.line{margin-top:28px}.flow.line>li{padding-bottom:48px}.flow.line>li:last-child{padding-bottom:0}.flow.line .sec{margin-top:0}.flow.line .sec.stop::before{top:3px}.flow.line+.sec{margin-top:56px}
+.flow.line{margin-top:28px}.flow.line>li{padding-bottom:48px}.flow.line>li:last-child{padding-bottom:0}.flow.line .sec{margin-top:0}.flow.line .sec.stop::before{top:3px}
 .closing{margin-top:56px}footer{margin-top:28px;color:var(--color-text-muted);font-size:var(--size-detail);font-weight:var(--weight-small)}
 caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight:var(--weight-bold)}tbody th{color:var(--color-strong);font-weight:var(--weight-bold)}
 .router tbody th{width:42%}.hooks td:last-child{white-space:nowrap}
@@ -112,7 +114,9 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 /* The recorded run */
 .replay{font-size:var(--size-detail)}.replay-req{margin-bottom:14px;max-width:46em;font-size:var(--size-text)}
 .replay-arms{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:20px}.replay-t{font-weight:var(--weight-bold);color:var(--color-strong);margin-bottom:4px}
-.replay-arms .line{margin-top:12px}.replay-arms .line>li{padding-bottom:16px}.replay-arms .stop::before{top:0}.replay .is-current .stop::before{background:var(--color-strong);box-shadow:0 0 0 4px var(--color-page)}
+.replay-arms .line{margin-top:12px}.replay-arms .line>li{padding-bottom:16px}.replay-arms .stop::before{top:0}
+.replay-arms .line{counter-reset:step}.replay-arms .line>li{counter-increment:step}.replay-arms .stop{padding-left:28px}.replay-arms .stop::after{content:counter(step);position:absolute;left:0;top:0;color:var(--color-text-muted);font-weight:var(--weight-small);font-variant-numeric:tabular-nums}
+.replay .line>li.is-current{background-size:var(--width-line) 12px}.replay .line>li.start.is-current{background-size:0 0}.replay .is-current .stop::before{background:var(--color-strong);box-shadow:0 0 0 4px var(--color-page)}
 .replay-grades :is(th,td){padding-block:8px}.replay-grades tbody th{color:inherit;font-weight:inherit}
 .replay-grades .fail{color:var(--color-error);font-weight:var(--weight-bold)}.replay .is-pending{visibility:hidden}.replay :is(li,td).is-current{color:var(--color-accent);font-weight:var(--weight-bold)}.replay td.fail.is-current{color:var(--color-error)}
 
@@ -128,6 +132,8 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 .jump>ol>li{padding:6px 0;border-top:var(--width-rule) solid var(--color-rule)}.jump>ol>li:first-child{border-top:0}.jump a{display:block;padding:4px 0;color:inherit}.jump a:not(:hover){text-decoration:none}
 .jump .part-name{font-weight:var(--weight-bold);color:var(--color-strong)}.jump ol ol li{display:grid;grid-template-columns:26px 1fr}.jump .n{padding:4px 0;font-variant-numeric:tabular-nums}.jump li.cur>:is(.n,a:not(.part-name)){color:var(--color-accent);font-weight:var(--weight-bold)}
 
+/* The career drawing is wider than the rest, so it needs its phone version sooner. */
+@media(max-width:1000px){.home #fig-1 .fig-wide{display:none}.home #fig-1 .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}}
 @media(max-width:760px){.has-tall .fig-wide{display:none}.has-tall .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}
 .page{padding-top:20px}html{scroll-padding-bottom:80px}
 /* A drawing's player stays at the bottom of a phone, so a box in focus stops above it. */
@@ -136,4 +142,4 @@ html:has(.player){scroll-padding-bottom:260px}
 .player:not(.years){position:sticky;z-index:3;bottom:8px}.say{min-height:4.4em}.years .say,.overview [data-replay-status]{min-height:2.9em}
 .band,.tracks,.pager{margin-top:56px}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
 .specimen dl,.glossary,.replay-arms{grid-template-columns:minmax(0,1fr);gap:0}.specimen dd{margin-bottom:10px}.glossary dt{padding-bottom:0}.glossary dd,.glossary dt:first-child+dd{border-top:0;padding-top:2px}.replay-arms{gap:16px}}
-@media print{.strip,.to-contents,.panel,.player,[data-settings]{display:none}}
+@media print{.strip,.to-contents,.panel,.player,.replay-controls,.layer-controls,[data-settings]{display:none}}

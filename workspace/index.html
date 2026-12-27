@@ -129,7 +129,7 @@
 </svg><!--/tall--></div>
 <p class="ov-cap">The whole workspace on one sheet. Each box links to its section.</p>
 </div></div>
-<ul class="proof">
+<ul class="proof" role="list">
         <li><strong>Recorded, not claimed</strong> 135 recorded runs of three bug fixes, on a small model. With the guidance, 40 of 45 passed every check; with two lines of instruction instead, 19 of 45; with neither, none. The lead came from the team&rsquo;s facts, not the habits. <a href="#fig-replay">Step through two of them</a>.</li>
         <li><strong>A working version is public</strong> <a href="https://github.com/ryantornberg/agent-ready-workspace">agent-ready-workspace</a> has the contract, checks and hooks that plug in as parts, and the eval those runs come from. <a href="parts/">The parts list</a> says what each one does, in plain terms.</li>
         <li><strong>A team chose to use it</strong> The workspace this guide is drawn from spread by word of mouth, without a mandate, to QA, engineering leadership and other developers.</li>
@@ -153,7 +153,7 @@
               <p class="replay-controls" hidden><button type="button" class="btn" data-replay-mode>Step through the two runs</button> <button type="button" class="btn quiet" data-replay-back>Back</button> <button type="button" class="btn quiet" data-replay-next>Next</button> <span data-replay-status aria-live="polite"></span></p>
               <div class="replay-arms">
                 <div><p class="replay-t">With the guidance</p>
-                <ol class="line">
+                <ol class="line" role="list">
                   <li class="start" data-n="1"><div class="stop">Reads the index and the playbook.</div></li>
                   <li data-n="2"><div class="stop">Searches the code. The index says the nightly job is the reconciliation worker.</div></li>
                   <li data-n="3"><div class="stop">Reads the worker, its tests and the definition of done.</div></li>
@@ -166,7 +166,7 @@
                   <li class="end" data-n="10"><div class="stop">Reports, with claims marked verified or inferred. Notes the shelved copy has the same bug and leaves it alone.</div></li>
                 </ol></div>
                 <div><p class="replay-t">With two lines instead</p>
-                <ol class="line">
+                <ol class="line" role="list">
                   <li class="start" data-n="1"><div class="stop">Lists the files.</div></li>
                   <li data-n="2"><div class="stop">Reads its two lines, the file named for the nightly job in the shelved folder, and the worker.</div></li>
                   <li data-n="3"><div class="stop">Reads the rest of the code and its tests.</div></li>

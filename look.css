@@ -1,6 +1,6 @@
-/* look.css v3
-   RT's look, for every web page he makes for himself. The rules are in ~/dotfiles/_shared/look/README.md.
-   This block is copied whole into each page or site. Edit it only in dotfiles; put a page's own rules after the end line.
+/* look.css v4
+   RT's look, for every web page he makes for himself. The rules are in the README beside the original.
+   This block is copied whole into each page or site. Edit only the original; put a page's own rules after the end line.
    Load Overpass, weights 300 to 800, beside it. */
 
 /* Tokens. Each value has one name, for the job it does. The parts below use only these names. */
@@ -10,18 +10,19 @@
 --color-line-1:#195cc7;--color-line-2:#c10016;--color-line-3:#1c7049;--color-line-4:#7646ad;--color-line-5:#7d5a0c;--color-line-6:#a82a63;
 --color-on-accent:#fbfaf8;--color-error:#c10016;--color-slider-empty:#b4b1ab;
 --weight-text:400;--font-smoothing:auto}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+/* The dark theme is for screens. Paper always gets the light one. */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
 --color-page:#161616;--color-panel:#242425;--color-hover:#323234;
 --color-strong:#f4f0e8;--color-text:#d3cfc7;--color-text-muted:#b0ada7;--color-rule:#e8e4dc2e;
 --color-line-1:#65a7fa;--color-line-2:#f3625d;--color-line-3:#5cc48a;--color-line-4:#c09af0;--color-line-5:#e0b248;--color-line-6:#f088b2;
 --color-on-accent:#161616;--color-error:#f3625d;--color-slider-empty:#5c5c5f;
 --weight-text:350;--font-smoothing:antialiased}}
-:root[data-theme=dark]{color-scheme:dark;
+@media screen{:root[data-theme=dark]{color-scheme:dark;
 --color-page:#161616;--color-panel:#242425;--color-hover:#323234;
 --color-strong:#f4f0e8;--color-text:#d3cfc7;--color-text-muted:#b0ada7;--color-rule:#e8e4dc2e;
 --color-line-1:#65a7fa;--color-line-2:#f3625d;--color-line-3:#5cc48a;--color-line-4:#c09af0;--color-line-5:#e0b248;--color-line-6:#f088b2;
 --color-on-accent:#161616;--color-error:#f3625d;--color-slider-empty:#5c5c5f;
---weight-text:350;--font-smoothing:antialiased}
+--weight-text:350;--font-smoothing:antialiased}}
 :root{--color-accent:var(--color-line-1);--color-action:var(--color-line-1);
 --font:Overpass,"Helvetica Neue",Arial,sans-serif;--weight-small:400;--weight-bold:700;--weight-heading:800;
 --size-small:14px;--size-detail:15px;--size-text:17px;--size-h3:19px;--size-lede:21px;--size-h2:26px;--size-h1:32px;
@@ -31,7 +32,8 @@
 /* A device set to high contrast picks the colors, and every part keeps its shape. */
 @media(forced-colors:active){:root:root{--color-page:Canvas;--color-panel:Canvas;--color-hover:Canvas;--color-strong:CanvasText;--color-text:CanvasText;--color-text-muted:CanvasText;--color-rule:CanvasText;
 --color-line-1:LinkText;--color-line-2:LinkText;--color-line-3:LinkText;--color-line-4:LinkText;--color-line-5:LinkText;--color-line-6:LinkText;--color-on-accent:Canvas;--color-error:CanvasText;--color-slider-empty:GrayText}
-.line>li,.stop::before,.btn,.badge,.strip [aria-current],.tray [aria-pressed=true]{forced-color-adjust:none}}
+.line>li,.stop::before,.btn,.badge,.strip [aria-current],.tray [aria-pressed=true]{forced-color-adjust:none}:root .btn{border:var(--width-rule) solid ButtonText}}
+@media print{.line>li,.badge,.tray [aria-pressed=true]{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* The page */
