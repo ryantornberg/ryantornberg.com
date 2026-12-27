@@ -20,19 +20,6 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 
 /* Home */
 .under{color:var(--color-text-muted);font-weight:var(--weight-small);font-size:var(--size-detail);margin:-6px 0 24px}
-.career li{--x:10px;--gap:14px;--half:calc(var(--width-line)/2);position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 16px;padding:18px 14px 22px 64px;transition:background-color .25s;
-background-repeat:no-repeat;background-size:var(--width-line) 100%;background-position:calc(var(--x) - var(--half)) 0,calc(var(--x) + var(--gap) - var(--half)) 0,calc(var(--x) + 2*var(--gap) - var(--half)) 0;
-background-image:linear-gradient(var(--color-line-1),var(--color-line-1)),linear-gradient(var(--color-line-3),var(--color-line-3)),linear-gradient(var(--color-line-4),var(--color-line-4))}
-.career li:nth-child(3){background-image:linear-gradient(var(--color-line-1),var(--color-line-1)),linear-gradient(var(--color-line-3),var(--color-line-3))}
-.career li:nth-child(4){background-image:linear-gradient(var(--color-line-1),var(--color-line-1))}
-/* One stop across the lines he worked on there */
-.career li::after{content:"";position:absolute;left:1px;top:31px;width:46px;height:18px;border:var(--width-stop) solid var(--color-strong);border-radius:var(--corner-pill);background:var(--color-page)}
-.career li:nth-child(3)::after{width:32px}.career li:nth-child(4)::after{width:18px}
-.career li+li::before{content:"";position:absolute;inset:0 0 auto 64px;border-top:var(--width-rule) solid var(--color-rule)}
-.career li.now{background-color:var(--color-panel)}.career li.now::after{background:var(--color-strong)}
-.tile{grid-row:1/3;width:44px;height:44px;padding:5px;display:grid;place-items:center;border:1px solid var(--color-rule);border-radius:var(--corner-small);background:light-dark(var(--color-page),var(--color-strong));color:light-dark(var(--color-strong),var(--color-page))}
-.tile>*{display:block;width:100%;height:auto;max-height:32px;object-fit:contain}.tile img{mix-blend-mode:multiply}
-.career .when{grid-column:3;grid-row:1}.career .who{grid-column:2;grid-row:1}.career :is(.when,.who p){color:var(--color-text-muted);font-weight:var(--weight-small);font-size:var(--size-detail)}
 .ic{width:20px;height:20px;flex:none}.contact dt{flex:1;display:flex;align-items:center;gap:16px}.contact dt .ic{color:var(--color-accent)}.contact dd{text-align:right;overflow-wrap:anywhere}
 
 /* Drawings. DIAGRAMS.md has the rules. */
@@ -142,7 +129,6 @@ caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight
 @media(max-width:760px){.has-tall .fig-wide{display:none}.has-tall .fig-tall{display:block!important;max-width:26rem;margin-inline:auto}
 .page{padding-top:20px}html{scroll-padding-bottom:80px}
 .who-am-i{display:grid;grid-template-columns:56px 1fr auto;gap:0 14px}.who-am-i>div:not(.panel){display:contents}.mark{grid-row:1/3}.who-am-i>div:not(.panel) .dim{grid-column:2/4}.who-am-i>.btn{grid-column:3;grid-row:1}.who-am-i :is(h1,.name){align-self:center}
-.career li{column-gap:12px;padding-right:8px}.career .when{grid-column:2/4;grid-row:1;font-size:var(--size-small)}.career .who{grid-column:2/4;grid-row:2}
 .player:not(.years){position:sticky;z-index:3;bottom:8px}.say{min-height:4.4em}.years .say,.overview [data-replay-status]{min-height:2.9em}
 .band,.tracks,.pager{margin-top:56px}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
 .specimen dl,.glossary,.replay-arms{grid-template-columns:minmax(0,1fr);gap:0}.specimen dd{margin-bottom:10px}.glossary dt{padding-bottom:0}.glossary dd,.glossary dt:first-child+dd{border-top:0;padding-top:2px}.replay-arms{gap:16px}}

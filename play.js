@@ -99,14 +99,12 @@ const pins = [...fig.querySelectorAll("svg.fig-wide,svg.fig-tall")].map(s => { c
 const bar = el("div", "player years"), year = el("b"), slide = el("input"), say = el("p", "say");
 Object.assign(slide, { type: "range", min: 1999, max: 2026, step: 1, id: "year" }); slide.setAttribute("aria-label", "Year"); slide.value = 2026;
 const top_ = el("div", "ctl"); top_.append(year, slide); bar.append(top_, say); fig.querySelector(".plate").after(bar);
-const rows = [...document.querySelectorAll(".career li")];
 const paint = () => {
   const y = +slide.value, i = JOBS.findLastIndex(j => y >= j[0]);
   const did = ["writing code", y >= 2012 && "leading architecture", y >= 2020 && "managing people"].filter(Boolean);
   const list = did.length > 1 ? did.slice(0, -1).join(", ") + " and " + did.at(-1) : did[0];
   year.textContent = y; say.textContent = `${JOBS[i][1]}: ${list}.`; slide.setAttribute("aria-valuetext", `${y}, ${say.textContent}`);
   for (const [l, tall] of pins) { const p = tall ? 12 + (y - 1999 + .5) * 16 : 8 + (y - 1999 + .5) * 36; for (const [k, v] of Object.entries(tall ? { x1: 44, x2: 350, y1: p, y2: p } : { x1: p, x2: p, y1: 2, y2: 190 })) l.setAttribute(k, v); }
-  rows.forEach((r, k) => r.classList.toggle("now", k === JOBS.length - 1 - i));
 };
 slide.addEventListener("input", paint); paint();
 }
