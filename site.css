@@ -54,7 +54,7 @@ rect.box:is(.on,[stroke*=accent]):focus-visible{stroke:var(--color-strong)!impor
 .bad .box.on{fill:var(--color-error);stroke:var(--color-error)!important}.bad [data-e].on{stroke:var(--color-error)!important}.bad [data-e].on[marker-end]{marker-end:url(#arwr)}
 @media(prefers-reduced-motion:no-preference){rect.box,.in,[data-e]{transition:opacity .25s,fill .25s}.moving [data-e].on{stroke-dasharray:10 7;animation:go .7s linear infinite}@keyframes go{to{stroke-dashoffset:-17}}}
 .player{margin-top:20px;padding:12px;border-radius:var(--corner);background:var(--color-panel)}.player .tray{margin-bottom:8px}.player .tray button{line-height:1.2}
-.ctl{display:flex;align-items:center;gap:4px}.dots{margin-left:auto;padding-right:8px;color:var(--color-text-muted);font-size:var(--size-small);font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;gap:4px}.about{flex:1;padding-left:8px;line-height:1.2}.about b,[data-replay-what]{display:block;font-size:var(--size-detail)}[data-replay-what]{flex:1 1 0;padding-left:8px;line-height:1.2}.dots{color:var(--color-text-muted);font-size:var(--size-small);font-variant-numeric:tabular-nums}
 .say{margin-top:8px;min-height:2.9em;padding-inline:4px}
 /* The words show only during a step. Until then their line takes no room. It stays in the page, so a screen reader hears it change. */
 .player .say:empty,.overview [data-replay-status]:empty{min-height:0;margin:0;flex-basis:auto}

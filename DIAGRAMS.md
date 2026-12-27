@@ -103,6 +103,7 @@ A chart follows every rule above, plus these:
 
 - **The workspace overview and the digest's six moments play too**, through `workspace/replay.js`. Their steps are `data-n` numbers in the markup, and `data-step-names` holds what each step says.
 - **The buttons are icons, in this order: Back, Play or Pause, Next.** Each is 44 pixels or more, and its `aria-label` says what a press does now. The names of the runs stay words.
+- **The name of what plays stands beside the buttons**, such as "One change, start to finish". It is a name, never an instruction, and Play's `aria-label` repeats it.
 - **No instructions.** Nothing tells the reader to press Play or choose a box. The line of words shows only during a step, and takes no room before one.
 - **A run starts only when the reader presses Play, picks a run or chooses a box.** Play can be paused, and stops at the last step.
 - **Each step lights the box that acts and the line that led to it**, and says in one or two sentences what happens. The sentence claims nothing the caption or the drawing does not support.

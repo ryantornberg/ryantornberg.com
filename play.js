@@ -29,7 +29,7 @@ const FIGS = {
       ["Delivery processor", "proc", "The same background service validates them."],
       ["Pharmacy database", "post", "They reach the pharmacy the same way."]] } },
   "fig-4": { runs: {
-    "One round": [
+    "One round of agent work": [
       ["Plan, decisions marked", "", "Each decision that waits for me is marked, with a recommendation."],
       ["Agents build", "e1", "Agents build slice by slice, and each slice is checked. Some of it runs overnight."],
       ["Bounded review loop", "e2", "Three fix rounds, then a freeze. Nothing is merged."],
@@ -39,9 +39,9 @@ const FIGS = {
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const ICONS = { Back: "M18 5v14L8 12zM6 5h2v14H6z", Play: "M8 5v14l11-7z", Pause: "M7 5h4v14H7zM13 5h4v14h-4z", Next: "M6 5v14l10-7zM16 5h2v14h-2z" };
 // Only the path's shape changes, so a press that lands during a step is never lost.
-const face = (b, name) => {
+const face = (b, name, what) => {
   if (!b.firstChild) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>';
-  b.querySelector("path").setAttribute("d", ICONS[name]); b.setAttribute("aria-label", name);
+  b.querySelector("path").setAttribute("d", ICONS[name]); b.setAttribute("aria-label", what ? `${name}: ${what}` : name);
 };
 const inside = (r, t) => { const n = k => +r.getAttribute(k), x = +t.getAttribute("x"), y = +t.getAttribute("y"); return x > n("x") && x < n("x") + n("width") && y > n("y") && y < n("y") + n("height"); };
 
@@ -62,11 +62,11 @@ for (const [id, { runs }] of Object.entries(FIGS)) {
   let run = Object.keys(runs)[0], at = -1, timer = 0;
   const bar = el("div", "player"), seg = el("div", "seg tray"), row = el("div", "ctl"), say = el("p", "say");
   say.setAttribute("aria-live", "polite");
-  const back = el("button", "step btn quiet icon"), play = el("button", "go btn icon"), next = el("button", "step btn quiet icon"), dots = el("span", "dots");
+  const back = el("button", "step btn quiet icon"), play = el("button", "go btn icon"), next = el("button", "step btn quiet icon"), dots = el("span", "dots"), what = el("b"), about = el("span", "about");
   face(back, "Back"); face(next, "Next");
   const names = Object.keys(runs);
   if (names.length > 1) for (const n of names) { const b = el("button", "", n); b.onclick = () => { run = n; at = 0; start(); }; seg.append(b); }
-  row.append(back, play, next, dots); bar.append(...(names.length > 1 ? [seg] : []), row, say); fig.querySelector(".plate").after(bar);
+  about.append(what, dots); row.append(back, play, next, about); bar.append(...(names.length > 1 ? [seg] : []), row, say); fig.querySelector(".plate").after(bar);
 
   function show(step, last) {
     const [who, lines, text] = step || ["", "", ""];
@@ -79,7 +79,7 @@ for (const [id, { runs }] of Object.entries(FIGS)) {
     [...seg.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === run));
     dots.textContent = at < 0 ? "" : `${at + 1} of ${runs[run].length}`;
     back.disabled = at < 1; next.disabled = at >= runs[run].length - 1;
-    face(play, timer ? "Pause" : "Play");
+    what.textContent = run; face(play, timer ? "Pause" : "Play", run);
     // On a phone a drawing is taller than the screen: bring the lit box into view, unless the reader has moved on.
     const box = step && boxes.find(b => on.includes(b.name) && b.parts[0].getClientRects().length), at_ = bar.getBoundingClientRect();
     if (box && at_.top < innerHeight && at_.bottom > 0) box.parts[0].scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });

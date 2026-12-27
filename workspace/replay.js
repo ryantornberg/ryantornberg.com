@@ -8,10 +8,10 @@
 (function () {
   var ICONS = { Back: "M18 5v14L8 12zM6 5h2v14H6z", Play: "M8 5v14l11-7z", Pause: "M7 5h4v14H7zM13 5h4v14h-4z", Next: "M6 5v14l10-7zM16 5h2v14h-2z" };
   // Only the path's shape changes, so a press that lands during a step is never lost.
-  function face(button, name) {
+  function face(button, name, what) {
     if (!button.firstChild) button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>';
     button.querySelector("path").setAttribute("d", ICONS[name]);
-    button.setAttribute("aria-label", name);
+    button.setAttribute("aria-label", what ? name + ": " + what : name);
   }
   [].forEach.call(document.querySelectorAll("[data-replay]"), function (box) {
     var controls = box.querySelector(".replay-controls");
@@ -41,7 +41,7 @@
         back.hidden = next.hidden = step === null;
       }
       if (play) {
-        face(play, timer ? "Pause" : "Play");
+        face(play, timer ? "Pause" : "Play", controls.querySelector("[data-replay-what]").textContent);
         all.hidden = step === null;
       }
       back.disabled = step === null || step <= 1;
