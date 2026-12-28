@@ -70,23 +70,25 @@ rect.box:is(.on,[stroke*=accent]):focus-visible{stroke:var(--color-strong)!impor
 .cover .lede{margin:14px 0 28px}.deck{font-size:var(--size-h3);line-height:1.4}
 :is(.intro,.sec,.closing,.doc)>p{max-width:42em;margin-bottom:14px;text-wrap:pretty}.intro{margin-top:40px}
 .band{margin-top:72px}.band+.flow>.sec:first-child{margin-top:28px}
+/* Each section opens with a strong rule, and nothing inside one uses that rule, so a reader who scrolls sees where the next starts. */
+.sec,.tracks{margin-top:72px;padding-top:16px;border-top:var(--width-outline) solid var(--color-strong)}.sec tbody tr:first-child>*,.sec .stack tbody tr:first-child{border-top:var(--width-rule) solid var(--color-rule)}
 .sec :is(h2,h3){display:flex;gap:12px;margin-bottom:12px}.sec h3{font-size:var(--size-lede)}.sec .n{flex:none;min-width:1.2em;color:var(--color-text-muted);font-weight:var(--weight-small);font-variant-numeric:tabular-nums}
 .sec>:is(table,.note,.line,.checks,.glossary,.bars){margin:24px 0 28px}.sec>.note{max-width:760px}.sec>p.note{max-width:44em}
 .sec ol.line{max-width:46em}.sec .line>li:last-child{padding-bottom:0}
 /* Moments that follow each other: the sections are stops down one line. */
-.flow.line{margin-top:28px}.flow.line>li{padding-bottom:48px}.flow.line>li:last-child{padding-bottom:0}.flow.line .sec{margin-top:0}.flow.line .sec.stop::before{top:3px}
+.flow.line{margin-top:28px}.flow.line>li{padding-bottom:64px}.flow.line>li:last-child{padding-bottom:0}.flow.line .sec{margin-top:0}.flow.line .sec.stop::before{top:19px}.flow.line>li.start{background-position-y:28px}.flow.line>li.end{background-size:var(--width-line) 30px}
 .closing{margin-top:56px}footer{margin-top:28px;color:var(--color-text-muted);font-size:var(--size-detail);font-weight:var(--weight-small)}
 caption{text-align:left;padding-bottom:8px;color:var(--color-strong);font-weight:var(--weight-bold)}tbody th{color:var(--color-strong);font-weight:var(--weight-bold)}
 .router tbody th{width:42%}.hooks td:last-child{white-space:nowrap}
 .proof li,.checks li{padding:14px 0;border-top:var(--width-rule) solid var(--color-rule);max-width:46em}:is(.proof,.checks) li:first-child{border-top:0}.proof{margin-top:28px}.proof strong{display:block}
 .checks li{position:relative;padding-left:32px}.checks li::before{content:"";position:absolute;left:6px;top:17px;width:7px;height:13px;border:solid var(--color-accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.bars{display:flex;flex-wrap:wrap;gap:0 40px;max-width:46em;border-top:var(--width-outline) solid var(--color-strong)}.bars li{padding:12px 0}
+.bars{display:flex;flex-wrap:wrap;gap:0 40px;max-width:46em;border-top:var(--width-rule) solid var(--color-rule)}.bars li{padding:12px 0}
 .sp-title{font-weight:var(--weight-bold);color:var(--color-strong);margin-bottom:8px}.sp-line{margin-bottom:12px}
 .specimen dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px}.specimen dt{font-weight:var(--weight-bold);color:var(--color-strong)}.report dt.i{color:var(--color-text-muted);font-style:italic;font-weight:var(--weight-small)}
 .glossary{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr)}.glossary>*{padding:12px 24px 12px 0;border-top:var(--width-rule) solid var(--color-rule)}.glossary dt{font-weight:var(--weight-bold);color:var(--color-strong)}.glossary dt:first-child,.glossary dt:first-child+dd{border-top:0}
 
 /* The contents list */
-.tracks{margin-top:72px}.sides{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 40px;margin-top:20px}.side h3{margin-bottom:6px}
+.sides{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 40px;margin-top:20px}.side h3{margin-bottom:6px}
 .side li{display:flex;gap:12px;padding:10px 0;border-top:var(--width-rule) solid var(--color-rule)}.side .n{width:22px;color:var(--color-text-muted);font-variant-numeric:tabular-nums}.side a{flex:1}.side a:not(:hover){text-decoration:none}
 
 /* The overview drawing, which links to the sections */
@@ -150,6 +152,6 @@ ol.line:not(.flow){counter-reset:step}ol.line:not(.flow)>li{counter-increment:st
 html:has(.player){scroll-padding-bottom:260px}
 .who-am-i{gap:14px;margin-bottom:20px}.home .lede{font-size:var(--size-text)}
 .live .player{position:sticky;z-index:3;bottom:8px}.live .say{min-height:4.4em}.say{min-height:0}.years .say,.overview [data-replay-status]{min-height:2.9em}
-.band,.tracks,.pager{margin-top:56px}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
+.band,.pager{margin-top:56px}.sec .stack tbody tr:first-child>*{border-top:0}.bars{gap:0 24px}.hooks td:last-child{white-space:normal}
 .specimen dl,.glossary,.replay-arms{grid-template-columns:minmax(0,1fr);gap:0}.specimen dd{margin-bottom:10px}.glossary dt{padding-bottom:0}.glossary dd,.glossary dt:first-child+dd{border-top:0;padding-top:2px}.replay-arms{gap:16px}}
 @media print{.strip,.to-contents,.panel,.player,.replay-controls,.layer-controls{display:none}}
