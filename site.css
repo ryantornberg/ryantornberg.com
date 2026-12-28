@@ -4,13 +4,13 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 .page{padding-block:32px 72px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Contact, at the right of the menu, before the bulb: LinkedIn and GitHub, as icons. */
+.strip .links{display:flex;margin-left:auto}.strip .links a{justify-content:center;width:44px;padding:0;color:var(--color-strong)}
 /* The menu stays on one row down to 320 pixels. */
-@media(max-width:410px){.strip a{padding-inline:6px}.strip nav>:first-child{margin-left:-6px}}
-@media(max-width:385px){.strip a{padding-inline:5px}.strip nav>:first-child{margin-left:-5px}}
-@media(max-width:372px){.strip a{padding-inline:3px}.strip nav>:first-child{margin-left:-3px}}
-@media(max-width:356px){.strip a{padding-inline:2px;font-size:var(--size-small)}.strip nav>:first-child{margin-left:-2px}}
+@media(max-width:374px){.strip a{padding-inline:5px}.strip nav>:first-child{margin-left:-5px}}
+@media(max-width:345px){.strip a{padding-inline:3px}.strip nav>:first-child{margin-left:-3px}.strip .links a{width:38px}}
 /* The bulb at its right end: lit when the page is light. It reaches the edge of a phone, so it is easy to press. */
-.strip .bulb{margin:0 -16px 0 auto;padding:0 16px 0 6px;color:var(--color-strong)}.strip .bulb[hidden]{display:none}.bulb svg{width:24px;height:24px}@media(max-width:356px){.strip .bulb{padding-left:0}}.bulb .glass{fill:currentColor}
+.strip .bulb{margin:0 -16px 0 0;padding:0 16px 0 10px;color:var(--color-strong)}.strip .bulb[hidden]{display:none}.bulb svg{width:24px;height:24px}@media(max-width:345px){.strip .bulb{padding-left:4px}}.bulb .glass{fill:currentColor}
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) .bulb .glass{fill:none}}@media screen{:root[data-theme=dark] .bulb .glass{fill:none}}
 
 /* His name */
